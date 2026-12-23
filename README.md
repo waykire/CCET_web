@@ -4,7 +4,7 @@
 
 - 网站：<https://nnu-ccet.cn/>
 - 仓库：<https://github.com/waykire/CCET_web>
-- 技术形式：HTML + CSS + JavaScript 静态单页网站，无需数据库或构建步骤。
+- 本站为 HTML + CSS + JavaScript 静态网站，无需数据库或构建步骤。
 - 发布方式：GitHub Pages 从 `main` 分支的仓库根目录发布。
 
 ## 1. 网站如何运行
@@ -28,7 +28,8 @@ GitHub 仓库保存文件及修改历史，GitHub Pages 提供网站访问服务
 ```text
 CCET_web/
 ├── README.md                 本维护说明
-├── index.html                所有页面栏目与文字内容
+├── index.html                首页各栏目与精选论文
+├── publications.html         团队论文页，含按主题和成员筛选的完整列表
 ├── CNAME                     自定义域名：nnu-ccet.cn
 ├── .nojekyll                 告诉 GitHub Pages 跳过 Jekyll 处理
 ├── assets/
@@ -103,12 +104,13 @@ Contact 中目前仍有 `TBD` 联系方式占位文字，取得确认的信息�
 
 ### 修改或新增论文
 
-首页仅展示 2026 年及以后发表的论文。添加前核对发表年份，按时间从新到旧排列。
+团队论文页位于 `publications.html`，与首页共用域名和样式。首页 `index.html` 只保留简短的精选列表。两页都是静态 HTML，需要分别维护。
 
-1. 在 `id="publications"` 的列表中复制一整个 `<li>`，更新完整题名、署名顺序、期刊和年份。无需配图。
+1. 在 `publications.html` 的 `id="publications"` 下，第一个 `<ul>` 收录 2026 年及以后正式发表的论文，按卷期年份从新到旧排列。复制一整个 `<li>`，更新完整题名、署名顺序、期刊和年份。无需配图。
    在 `<li class="...">` 中按主题填写 `filter-energy-transition`（能源转型）、`filter-climate-change`（气候变化）或 `filter-risk-management`（风险管理）。多个主题用空格分隔。All 自动显示全部论文。
-2. 标题链接 `href` 使用 DOI、期刊页面或 `rui-zhu/pdf/` 中的文件路径。
-3. 如果 News 也引用了这篇论文，请同步核对链接。列表下方的 Browse all publications 链接通向完整论文页。
+2. `data-members` 填写团队成员标识，例如 `rui-zhu`。多人合著时以空格分隔标识，同一篇只录入一次。为首次收录的成员在上方 `<select>` 中添加对应的 `<option>`，确保 `value` 与标识一致。
+3. 标题链接 `href` 使用 DOI、期刊页面或 `rui-zhu/pdf/` 中的文件路径。已接收论文和预印本放在 `.publication-pending` 里，标明 Accepted 或 Preprint。正式发表后移至上面的列表，核对最终题名、作者、年份和 DOI，避免重复。
+4. 如需在首页精选展示，将已发表条目复制到 `index.html` 的 `id="publications"` 下。若 News 也引用了这篇论文，请同步核对链接。顶部和页脚的 Publications、首页栏目标题和 Browse all publications 均指向团队论文页。
 
 ### 调整外观
 

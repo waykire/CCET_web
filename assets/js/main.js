@@ -66,36 +66,54 @@
 
   // Include full titles and journal names when searching the archive.
   const search = document.querySelector('.news-search');
-  const newsItems = document.querySelectorAll('.news li');
-  const archive = document.querySelector('#news-archive');
-  archive.addEventListener('toggle', () => window.AOS?.refresh());
-  const noResults = document.querySelector('.news [role="status"]');
-  search.hidden = false;
-  search.querySelector('input').addEventListener('input', (event) => {
-    const query = event.target.value.trim().toLowerCase();
-    let matches = 0;
-    newsItems.forEach(item => {
-      const text = item.textContent + ' ' + item.querySelector('a').title;
-      item.hidden = !text.toLowerCase().includes(query);
-      if (!item.hidden) matches++;
+  if (search) {
+    const newsItems = document.querySelectorAll('.news li');
+    const archive = document.querySelector('#news-archive');
+    archive.addEventListener('toggle', () => window.AOS?.refresh());
+    const noResults = document.querySelector('.news [role="status"]');
+    search.hidden = false;
+    search.querySelector('input').addEventListener('input', (event) => {
+      const query = event.target.value.trim().toLowerCase();
+      let matches = 0;
+      newsItems.forEach(item => {
+        const text = item.textContent + ' ' + item.querySelector('a').title;
+        item.hidden = !text.toLowerCase().includes(query);
+        if (!item.hidden) matches++;
+      });
+      archive.hidden = !archive.querySelector('li:not([hidden])');
+      archive.open = !!query && !archive.hidden;
+      noResults.hidden = matches > 0;
+      window.AOS?.refresh();
     });
-    archive.hidden = !archive.querySelector('li:not([hidden])');
-    archive.open = !!query && !archive.hidden;
-    noResults.hidden = matches > 0;
-    window.AOS?.refresh();
-  });
+  }
 
   const filters = document.querySelector('.publication-filters');
   const topics = filters.querySelectorAll('button');
   const papers = document.querySelectorAll('.publications li');
+  const member = filters.querySelector('select');
+  const empty = document.querySelector('.publications [role="status"]');
+  const pending = document.querySelector('.publication-pending');
+
+  function filterPapers() {
+    const filter = filters.querySelector('[aria-pressed="true"]').dataset.filter;
+    papers.forEach(paper => {
+      paper.hidden = !paper.matches(filter) ||
+        (member && member.value && !paper.dataset.members.split(' ').includes(member.value));
+    });
+    if (pending) pending.hidden = !pending.querySelector('li:not([hidden])');
+    if (empty) empty.hidden = !!document.querySelector('.publications li:not([hidden])');
+    window.AOS?.refresh();
+  }
+
   filters.hidden = false;
   topics.forEach(topic => {
     topic.addEventListener('click', () => {
       topics.forEach(button => button.setAttribute('aria-pressed', button === topic));
-      papers.forEach(paper => paper.hidden = !paper.matches(topic.dataset.filter));
-      window.AOS?.refresh();
+      filterPapers();
     });
   });
+  member?.addEventListener('change', filterPapers);
+  if (member) filterPapers();
 
   const links = Array.from(document.querySelectorAll('.navmenu a[href^="#"]'));
   const sections = links.map(link => document.querySelector(link.hash));

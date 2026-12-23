@@ -778,6 +778,7 @@ section,
   position: relative;
 }
 
+.section-title h1,
 .section-title h2 {
   font-size: 32px;
   font-weight: 700;
@@ -1183,6 +1184,24 @@ section,
   line-height: 1.5;
 }
 
+.publications-page .header {
+  --background-color: #2D8D71;
+}
+
+.publications .section-title a {
+  color: inherit;
+  font-weight: inherit;
+}
+
+.publication-filters select {
+  margin-left: auto;
+  padding: 5px 10px;
+  border: 1px solid #d9e7e2;
+  border-radius: 5px;
+  background: white;
+  color: var(--heading-color);
+}
+
 .publication-filters {
   display: flex;
   flex-wrap: wrap;
@@ -1224,6 +1243,24 @@ section,
   font-weight: 650;
 }
 
+.publication-pending {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #d9e7e2;
+}
+
+.publication-pending h2 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.publication-status {
+  display: block;
+  color: color-mix(in srgb, var(--accent-color), black 20%);
+  font-weight: 600;
+}
+
+.publications li strong,
 .publications li a {
   color: var(--heading-color);
   font-size: 16px;
