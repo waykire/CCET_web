@@ -592,10 +592,9 @@ h6 {
 }
 
 .footer p {
-  font-size: 15;
-  font-style: italic;
-  padding: 0;
-  margin: 0 0 30px 0;
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0 0 8px;
 }
 
 .footer .social-links {
@@ -888,6 +887,7 @@ section,
 .about .content h3 {
   font-size: 2rem;
   font-weight: 700;
+  text-transform: uppercase;
 }
 
 .about .content ul {
@@ -959,11 +959,11 @@ section,
 }
 
 /*--------------------------------------------------------------
-# Latest News Section
+# News Section
 --------------------------------------------------------------*/
 .news,
 .publications {
-  padding: 30px max(2.1vw, 20px);
+  padding: 30px calc(var(--bs-gutter-x, 1.5rem) * .5);
 }
 
 .news-search {
@@ -1149,7 +1149,6 @@ section,
 }
 
 .publications ul {
-  max-width: 880px;
   margin: 22px 0 0;
   padding-left: 21px;
   list-style: "→  ";
@@ -1179,9 +1178,30 @@ section,
 
 .publication-more {
   display: block;
-  max-width: 880px;
-  margin-top: 24px;
-  text-align: right;
+  width: fit-content;
+  margin: 24px auto 0;
+}
+
+/*--------------------------------------------------------------
+# Journal Section
+--------------------------------------------------------------*/
+.journal p {
+  max-width: 860px;
+  margin-inline: auto;
+  line-height: 1.7;
+}
+
+.journal a {
+  color: color-mix(in srgb, var(--accent-color), black 20%);
+  font-weight: 650;
+}
+
+.journal a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+.journal i {
+  font-size: .8em;
 }
 
 /*--------------------------------------------------------------

@@ -54,16 +54,17 @@ CCET_web/
 | 右上角 GeoInt | `geoint-link` | 期刊主页链接 |
 | 首页 Home | `id="hero"` | 首页标题、介绍、背景图引用 |
 | 简介 About | `id="about"` | Vision 和 Mission |
-| 动态 Latest News | `id="services"` | 研究项目、招聘、征稿等动态的封面、短标题和年份 |
+| 动态 News | `id="services"` | 研究项目、招聘、征稿等动态的封面、短标题和年份 |
 | 论文 Publications | `id="publications"` | 论文分类、题名、作者、期刊、年份和链接 |
+| 期刊 Journal | `id="journal"` | 期刊简介和主页链接，改网址时同步更新右上角 GeoInt |
 | 成员 People | `id="team"` | 姓名、职称、单位、照片、排列顺序 |
-| 联系 Contact | `id="contact"` | 地址、邮箱、电话、社交账号 |
 | 招聘 Hiring | `id="hiring"` | 招聘要求、岗位及人数 |
+| 联系 Contact | `id="contact"` | 地址、邮箱、电话、社交账号 |
 | 页脚 | `id="footer"` | 单位名称、版权信息、底部链接 |
 
 Contact 中目前仍有 `TBD` 联系方式占位文字，取得确认的信息后再更新。
 
-### 更新 Latest News
+### 更新 News
 
 在 `id="news-list"` 中复制一条完整的 `<li>`，将新动态放在前面。保留往年条目，访客可以按标题、年份和链接的 `title` 描述搜索。
 
@@ -105,7 +106,7 @@ Contact 中目前仍有 `TBD` 联系方式占位文字，取得确认的信息�
 1. 在 `id="publications"` 的列表中复制一整个 `<li>`，更新完整题名、署名顺序、期刊和年份。无需配图。
    在 `<li class="...">` 中按主题填写 `filter-energy-transition`（能源转型）、`filter-climate-change`（气候变化）或 `filter-risk-management`（风险管理）。多个主题用空格分隔。All 自动显示全部论文。
 2. 标题链接 `href` 使用 DOI、期刊页面或 `rui-zhu/pdf/` 中的文件路径。
-3. 如果 Latest News 也引用了这篇论文，请同步核对链接。列表下方的 Browse all publications 链接通向完整论文页。
+3. 如果 News 也引用了这篇论文，请同步核对链接。列表下方的 Browse all publications 链接通向完整论文页。
 
 ### 调整外观
 

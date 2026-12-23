@@ -23,7 +23,7 @@
   </style>
 
   <!-- Main CSS File -->
-  <link href="assets/css/main.css?v=headings-5" rel="stylesheet">
+  <link href="assets/css/main.css?v=journal-6" rel="stylesheet">
 
 </head>
 
@@ -43,11 +43,12 @@
         <ul>
           <li><a href="#hero" class="active">Home</a></li>
           <li><a href="#about">About</a></li>
-          <li><a href="#services">Latest News</a></li>
+          <li><a href="#services">News</a></li>
           <li><a href="#publications">Publications</a></li>
+          <li><a href="#journal">Journal</a></li>
           <li><a href="#team">People</a></li>
-          <li><a href="#contact">Contact</a></li>
           <li><a href="#hiring">Hiring</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
@@ -105,10 +106,10 @@
 
     </section><!-- /About Section -->
 
-    <!-- Latest News Section -->
-    <section id="services" class="news section" aria-labelledby="news-heading">
+    <!-- News Section -->
+    <section id="services" class="news section container" aria-labelledby="news-heading">
       <div class="section-title pb-0">
-        <h2 id="news-heading">Latest News</h2>
+        <h2 id="news-heading">News</h2>
         <label class="news-search" hidden>
           <i class="bi bi-search" aria-hidden="true"></i>
           <input type="search" aria-label="Search news by topic or year" aria-controls="news-list">
@@ -190,7 +191,7 @@
     </section>
 
     <!-- Publications Section -->
-    <section id="publications" class="publications section" aria-labelledby="publications-heading">
+    <section id="publications" class="publications section container" aria-labelledby="publications-heading">
       <div class="section-title pb-0">
         <h2 id="publications-heading">Publications</h2>
       </div>
@@ -215,7 +216,15 @@
       <a class="publication-more" href="https://felix-rz.github.io/publication.html" target="_blank" rel="noopener noreferrer">Browse all publications <span aria-hidden="true">↗</span></a>
     </section>
 
-        <!-- Team Section -->
+    <!-- Journal Section -->
+    <section id="journal" class="journal section" aria-labelledby="journal-heading">
+      <div class="container section-title pb-0">
+        <h2 id="journal-heading">Journal</h2>
+        <p><a href="https://www.sciengine.com/GI/home" target="_blank" rel="noopener noreferrer">Geospatial Intelligence <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a> is an authoritative scholarly journal in the field of Geospatial Science, sponsored in partnership with China Science Publishing &amp; Media Ltd. and Nanjing Normal University.</p>
+      </div>
+    </section>
+
+    <!-- Team Section -->
     <section id="team" class="team section">
 
       <div class="container section-title" data-aos="fade-up">
@@ -252,8 +261,8 @@
 
           <div class="col-lg-4 col-md-6 col-12" data-aos="fade-up" data-aos-delay="150">
             <article class="team-member">
-              <div class="pic"><img src="assets/img/team/jun-zhang.jpg" alt="Jun Zhang" width="120" height="120"
-                  srcset="data:image/webp;base64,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 1x"></div>
+              <div class="pic"><img src="assets/img/team/jun-zhang-uniform.webp" alt="Jun Zhang" width="120" height="120"
+                  srcset="data:image/webp;base64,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 1x"></div>
               <div class="member-info">
                 <h3>Jun Zhang</h3>
                 <p class="member-role">Associate Professor</p>
@@ -351,6 +360,33 @@
       </div>
 
     </section><!-- /Team Section -->
+    <!-- Hiring Section -->
+    <section id="hiring" class="hiring section light-background">
+
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Hiring</h2>
+        <p>CCETRC brings together research in energy, remote sensing, geoinformatics, environment and climate. We welcome motivated researchers and students who share our commitment to ambitious, interdisciplinary science.</p>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="hiring-panel">
+          <div class="hiring-copy">
+            <span class="hiring-kicker">Open Positions</span>
+            <h3>Join CCETRC</h3>
+            <p>We seek candidates with a strong foundation in energy, remote sensing, geographic information science, environmental science, climate science or related fields. Applicants should have experience publishing at leading conferences or in high-quality journals, together with ambitious research goals and strong intrinsic motivation.</p>
+          </div>
+          <div class="hiring-openings" aria-label="Current openings">
+            <div class="opening-item"><strong>Master's Students</strong><span>2-3 positions</span></div>
+            <div class="opening-item"><strong>PhD Students</strong><span>1-3 positions</span></div>
+            <div class="opening-item"><strong>Postdoctoral Researchers</strong><span>1-2 ongoing openings</span></div>
+            <div class="opening-item"><strong>Research Fellows</strong><span>1-2 ongoing openings</span></div>
+            <div class="opening-item"><strong>Lecturers / Associate Professors</strong><span>1-2 permanent positions</span></div>
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /Hiring Section -->
+
     <!-- Contact Section -->
     <section id="contact" class="contact section">
 
@@ -397,46 +433,20 @@
 
     </section><!-- /Contact Section -->
 
-    <!-- Hiring Section -->
-    <section id="hiring" class="hiring section light-background">
-
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Hiring</h2>
-        <p>CCETRC brings together research in energy, remote sensing, geoinformatics, environment and climate. We welcome motivated researchers and students who share our commitment to ambitious, interdisciplinary science.</p>
-      </div>
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <div class="hiring-panel">
-          <div class="hiring-copy">
-            <span class="hiring-kicker">Open Positions</span>
-            <h3>Join CCETRC</h3>
-            <p>We seek candidates with a strong foundation in energy, remote sensing, geographic information science, environmental science, climate science or related fields. Applicants should have experience publishing at leading conferences or in high-quality journals, together with ambitious research goals and strong intrinsic motivation.</p>
-          </div>
-          <div class="hiring-openings" aria-label="Current openings">
-            <div class="opening-item"><strong>Master's Students</strong><span>2-3 positions</span></div>
-            <div class="opening-item"><strong>PhD Students</strong><span>1-2 positions, including integrated Master's-to-PhD study</span></div>
-            <div class="opening-item"><strong>Postdoctoral Researchers</strong><span>1-2 ongoing openings</span></div>
-            <div class="opening-item"><strong>Research Fellows</strong><span>1-2 ongoing openings</span></div>
-            <div class="opening-item"><strong>Lecturers / Associate Professors</strong><span>1-2 permanent positions</span></div>
-          </div>
-        </div>
-      </div>
-
-    </section><!-- /Hiring Section -->
-
   </main>
 
     <footer id="footer" class="footer dark-background">
     <div class="container">
+      <p>State Key Laboratory of Climate System Prediction and Risk Management</p>
       <h3 class="sitename">CCET Research Centre</h3>
-      <p>Climate Change and Energy Transition Research Centre, Nanjing Normal University.</p>
       <div class="footer-links">
         <a href="#about">About</a>
-        <a href="#services">Latest News</a>
+        <a href="#services">News</a>
         <a href="#publications">Publications</a>
+        <a href="#journal">Journal</a>
         <a href="#team">People</a>
-        <a href="#contact">Contact</a>
         <a href="#hiring">Hiring</a>
+        <a href="#contact">Contact</a>
       </div>
       <div class="container">
         <div class="copyright">
