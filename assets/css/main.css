@@ -974,47 +974,47 @@ section,
   padding: 30px calc(var(--bs-gutter-x, 1.5rem) * .5);
 }
 
-.news-search {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border-bottom: 1px solid currentColor;
-  font-size: 13px;
+.index-page .publication-filters {
+  justify-content: center;
 }
 
-.news-search:focus-within {
-  color: var(--accent-color);
-}
-
-.news-search input {
-  width: clamp(95px, 9vw, 160px);
-  background: none;
-  border: 0;
-  outline: 0;
-  color: var(--heading-color);
-}
-
-.news-list {
-  display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: 24px 1.65vw;
+.publication-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
   list-style: none;
   padding: 0;
   margin: 30px 0 0;
   text-align: center;
 }
 
-.news-list a {
+.publication-grid li {
+  width: min(160px, calc(25% - 18px));
+}
+
+@media (max-width: 767px) {
+  .index-page .publication-filters {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+  }
+
+  .publication-grid li {
+    width: min(160px, calc(50% - 12px));
+  }
+}
+
+.publications .publication-grid a {
   display: flex;
   flex-direction: column;
   height: 100%;
   color: var(--heading-color);
-  font-size: clamp(12px, .8vw, 15px);
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.3;
 }
 
-.news-list img {
+.publication-grid img {
   display: block;
   width: 100%;
   height: auto;
@@ -1026,91 +1026,21 @@ section,
   transition: opacity .2s;
 }
 
-.news-list time,
-.news-list span {
+.publication-grid time {
   margin-top: auto;
   padding-top: 5px;
   color: var(--default-color);
   font-weight: 400;
 }
 
-.news-list a:is(:hover, :focus-visible) img {
+.publication-grid a:is(:hover, :focus-visible) img {
   opacity: 1;
 }
 
-.news summary,
-.news details a {
-  color: color-mix(in srgb, var(--accent-color), black 20%);
-  font-weight: 650;
-}
-
-.news summary {
-  list-style: none;
-  font-size: 14px;
-}
-
-.news summary::-webkit-details-marker {
-  display: none;
-}
-
-.news summary::after {
-  content: " ↓";
-}
-
-.news details[open] summary::after {
-  content: " ↑";
-}
-
-.news details ul {
-  max-width: 880px;
-  list-style: none;
-  margin: 16px auto 0;
-  padding: 0;
-}
-
-.news details li:not([hidden]) {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  column-gap: 14px;
-  border-top: 1px solid #e1e8e4;
-  padding: 14px 0;
-  font-size: 15px;
-}
-
-.news details time {
-  grid-row: span 2;
-  font-weight: 600;
-}
-
-.news details em {
-  font-size: 14px;
-}
-
-.news summary:is(:hover, :focus-visible),
-.news details a:is(:hover, :focus-visible),
-.news-list a:is(:hover, :focus-visible),
+.news a:is(:hover, :focus-visible),
 .publications a:is(:hover, :focus-visible) {
   color: color-mix(in srgb, var(--accent-color), black 20%);
   text-decoration: underline;
-}
-
-@media (max-width: 1199px) {
-  .news-list {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 719px) {
-  .news-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 16px;
-  }
-}
-
-@media (max-width: 479px) {
-  .news-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 /*--------------------------------------------------------------
@@ -1178,6 +1108,7 @@ section,
 /*--------------------------------------------------------------
 # Publications Section
 --------------------------------------------------------------*/
+.news,
 .publications {
   padding-bottom: 44px;
   font-size: 14px;
@@ -1224,20 +1155,24 @@ section,
   border-color: var(--accent-color);
 }
 
-.publications ul {
+.news ul,
+.publications-page .publications ul {
   margin: 22px 0 0;
   padding-left: 21px;
   list-style: "→  ";
 }
 
-.publications li:not([hidden]) ~ li {
+.news li + li,
+.publications-page .publications li:not([hidden]) ~ li {
   margin-top: 20px;
 }
 
+.news li::marker,
 .publications li::marker {
   color: var(--accent-color);
 }
 
+.news a,
 .publications a {
   color: color-mix(in srgb, var(--accent-color), black 20%);
   font-weight: 650;
@@ -1260,17 +1195,18 @@ section,
   font-weight: 600;
 }
 
+.news li a,
 .publications li strong,
-.publications li a {
+.publications-page .publications li a {
   color: var(--heading-color);
   font-size: 16px;
 }
 
+.news p,
 .publications p {
   margin: 3px 0 0;
 }
 
-.news summary,
 .publication-more {
   display: block;
   width: fit-content;

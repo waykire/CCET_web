@@ -21,8 +21,8 @@
   </style>
 
   <!-- Main CSS File -->
-  <link href="assets/css/main.css?v=wechat-9" rel="stylesheet">
-  <script src="assets/js/main.js?v=wechat-9" defer></script>
+  <link href="assets/css/main.css?v=cards-10" rel="stylesheet">
+  <script src="assets/js/main.js?v=cards-10" defer></script>
 
 </head>
 
@@ -114,99 +114,13 @@
     <section id="services" class="news section container" aria-labelledby="news-heading">
       <div class="section-title pb-0">
         <h2 id="news-heading">News</h2>
-        <label class="news-search" hidden>
-          <i class="bi bi-search" aria-hidden="true"></i>
-          <input type="search" aria-label="Search news by topic or year" aria-controls="news-list news-archive">
-        </label>
       </div>
-      <ul id="news-list" class="news-list">
+      <ul id="news-list">
         <li>
-          <a href="https://doi.org/10.1038/s41893-026-01854-3" target="_blank" rel="noopener noreferrer" title="How much EV charging can rooftop solar supply? · Nature Sustainability · 15 June 2026">
-            <img src="assets/img/news.svg#solar-ev" width="160" height="160" loading="lazy" alt="">
-            Solar EV Charging
-            <time datetime="2026-06-15">2026</time>
-          </a>
-        </li>
-        <li>
-          <a href="rui-zhu/pdf/2026_Wind_waterbird_connectivity.pdf" target="_blank" rel="noopener noreferrer" title="Mapping routes for waterbirds around coastal wind farms · Applied Geography · 2 June 2026">
-            <img src="assets/img/news.svg#birds" width="160" height="160" loading="lazy" alt="">
-            Wind &amp; Waterbirds
-            <time datetime="2026-06-02">2026</time>
-          </a>
-        </li>
-        <li>
-          <a href="#hiring" title="Open positions for students, postdoctoral researchers and faculty">
-            <img src="assets/img/news.svg#join" width="160" height="160" loading="lazy" alt="">
-            Join CCETRC
-            <span>Ongoing</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://doi.org/10.1038/s41558-026-02606-z" target="_blank" rel="noopener noreferrer" title="Solar panels on building façades could help cities adapt to a changing climate · Nature Climate Change · 27 March 2026">
-            <img src="assets/img/news.svg#facades" width="160" height="160" loading="lazy" alt="">
-            Solar Façades
-            <time datetime="2026-03-27">2026</time>
-          </a>
-        </li>
-        <li>
-          <a href="rui-zhu/pdf/2025_City-scale.pdf" target="_blank" rel="noopener noreferrer" title="Where could Singapore add roadside EV chargers? · Applied Energy · 29 March 2025">
-            <img src="assets/img/news.svg#roadside" width="160" height="160" loading="lazy" alt="">
-            Curbside EVs
-            <time datetime="2025-03-29">2025</time>
-          </a>
-        </li>
-        <li>
-          <a href="rui-zhu/pdf/2025_Sunlight.pdf" target="_blank" rel="noopener noreferrer" title="Street views reveal how trees and buildings cast shade · Building and Environment · 4 March 2025">
-            <img src="assets/img/news.svg#shade" width="160" height="160" loading="lazy" alt="">
-            Urban Shade
-            <time datetime="2025-03-04">2025</time>
-          </a>
-        </li>
-        <li>
-          <a href="rui-zhu/pdf/2024_Multi-sourced.pdf" target="_blank" rel="noopener noreferrer" title="Mapping the carbon savings of rooftop solar in Singapore · Applied Energy · 12 March 2024">
-            <img src="assets/img/news.svg#city" width="160" height="160" loading="lazy" alt="">
-            Singapore Solar
-            <time datetime="2024-03-12">2024</time>
-          </a>
-        </li>
-        <li>
-          <a href="rui-zhu/pdf/2024_Unraveling_adaptive.pdf" target="_blank" rel="noopener noreferrer" title="How EV charging habits changed after the pandemic · The Innovation · 9 February 2024">
-            <img src="assets/img/news.svg#ev" width="160" height="160" loading="lazy" alt="">
-            EV Charging
-            <time datetime="2024-02-09">2024</time>
-          </a>
-        </li>
-        <li>
-          <a href="https://doi.org/10.1038/s41467-023-38079-3" target="_blank" rel="noopener noreferrer" title="Estimating the carbon savings of rooftop solar across 354 Chinese cities · Nature Communications · 24 April 2023">
-            <img src="assets/img/news.svg#rooftops" width="160" height="160" loading="lazy" alt="">
-            354 Solar Cities
-            <time datetime="2023-04-24">2023</time>
-          </a>
-        </li>
-        <li>
-          <a href="rui-zhu/pdf/2023_Deep.pdf" target="_blank" rel="noopener noreferrer" title="Deep learning sharpens maps of solar panels in satellite images · International Journal of Applied Earth Observation and Geoinformation · 6 December 2022">
-            <img src="assets/img/news.svg#mapping" width="160" height="160" loading="lazy" alt="">
-            PV Mapping
-            <time datetime="2022-12-06">2022</time>
-          </a>
+          <a href="#hiring">Join CCETRC</a>
+          <p>Explore open positions for students, postdoctoral researchers, research fellows and faculty.</p>
         </li>
       </ul>
-      <details id="news-archive">
-        <summary>Browse all news</summary>
-        <ul>
-          <li>
-            <time datetime="2021">2021</time>
-            <a href="https://doi.org/10.1016/j.apenergy.2021.117132" target="_blank" rel="noopener noreferrer">Estimating rooftop solar potential across a city with deep learning</a>
-            <em>Applied Energy</em>
-          </li>
-          <li>
-            <time datetime="2020-10-05">2020</time>
-            <a href="https://news.mit.edu/2020/study-compares-scooter-sharing-bike-sharing-1005" target="_blank" rel="noopener noreferrer">Comparing the benefits of shared scooters and bicycles</a>
-            <em>MIT News</em>
-          </li>
-        </ul>
-      </details>
-      <p role="status" hidden>No matching news. Try another topic or year.</p>
     </section>
 
     <!-- Publications Section -->
@@ -220,26 +134,34 @@
         <button type="button" data-filter=".filter-climate-change" aria-pressed="false">Climate Change</button>
         <button type="button" data-filter=".filter-risk-management" aria-pressed="false">Risk Management</button>
       </div>
-      <ul>
+      <ul class="publication-grid">
         <li class="filter-energy-transition">
-          <a href="https://doi.org/10.1016/j.tbs.2026.101399" target="_blank" rel="noopener noreferrer">Forecasting of future electric-vehicle charging demands for unravelling city-scale carpark photovoltaic charging capacity</a>
-          <p>Wang, Y., Zhu, R., Zhou, J., Liang, Y., Qin, Z., Wu, Y., Zhou, G.</p>
-          <em>Travel Behaviour and Society</em> · 2027
+          <a href="https://doi.org/10.1016/j.tbs.2026.101399" target="_blank" rel="noopener noreferrer" title="Forecasting of future electric-vehicle charging demands for unravelling city-scale carpark photovoltaic charging capacity · Travel Behaviour and Society · 2027">
+            <img src="assets/img/news.svg#roadside" width="160" height="160" loading="lazy" alt="">
+            Solar Car Parks
+            <time datetime="2027">2027</time>
+          </a>
         </li>
         <li class="filter-energy-transition filter-climate-change">
-          <a href="https://doi.org/10.1038/s41893-026-01854-3" target="_blank" rel="noopener noreferrer">Rooftop photovoltaic-powered electric vehicle charging for accelerated decarbonization</a>
-          <p>You, L., Zhu, R., Santi, P., Ratti, C., Perera, A. T. D., Guo, Z., Huang, Z., Xing, S., Chen, M., Lü, G., Qin, Z., Yan, J.</p>
-          <em>Nature Sustainability</em> · 2026
+          <a href="https://doi.org/10.1038/s41893-026-01854-3" target="_blank" rel="noopener noreferrer" title="Rooftop photovoltaic-powered electric vehicle charging for accelerated decarbonization · Nature Sustainability · 2026">
+            <img src="assets/img/news.svg#solar-ev" width="160" height="160" loading="lazy" alt="">
+            Solar EV Charging
+            <time datetime="2026">2026</time>
+          </a>
         </li>
         <li class="filter-energy-transition filter-risk-management">
-          <a href="rui-zhu/pdf/2026_Wind_waterbird_connectivity.pdf" target="_blank" rel="noopener noreferrer">Optimizing key patches can effectively mitigate the negative impacts of wind turbine deployment on the functional connectivity of waterbirds</a>
-          <p>Dang, D., Li, X., Lyu, X., Liu, S., Cao, W., Liu, S., Su, N., Xie, S., Zhang, C.</p>
-          <em>Applied Geography</em> · 2026
+          <a href="rui-zhu/pdf/2026_Wind_waterbird_connectivity.pdf" target="_blank" rel="noopener noreferrer" title="Optimizing key patches can effectively mitigate the negative impacts of wind turbine deployment on the functional connectivity of waterbirds · Applied Geography · 2026">
+            <img src="assets/img/news.svg#birds" width="160" height="160" loading="lazy" alt="">
+            Wind &amp; Waterbirds
+            <time datetime="2026">2026</time>
+          </a>
         </li>
         <li class="filter-energy-transition filter-climate-change">
-          <a href="https://doi.org/10.1038/s41558-026-02606-z" target="_blank" rel="noopener noreferrer">Building façade photovoltaics enhance global climate resilience</a>
-          <p>Jiang, H., Yao, L., Qin, J., Zhao, W., Liu, T., Zhu, R., Ding, F., Wang, J., Zhang, X., Zhang, F., Lu, N., Su, F., Zhou, C.</p>
-          <em>Nature Climate Change</em> · 2026
+          <a href="https://doi.org/10.1038/s41558-026-02606-z" target="_blank" rel="noopener noreferrer" title="Building façade photovoltaics enhance global climate resilience · Nature Climate Change · 2026">
+            <img src="assets/img/news.svg#facades" width="160" height="160" loading="lazy" alt="">
+            Solar Façades
+            <time datetime="2026">2026</time>
+          </a>
         </li>
       </ul>
       <a class="publication-more" href="publications.html">Browse all publications <span aria-hidden="true">→</span></a>

@@ -34,10 +34,10 @@ CCET_web/
 ├── .nojekyll                 告诉 GitHub Pages 跳过 Jekyll 处理
 ├── assets/
 │   ├── css/main.css          页面布局、颜色、字体和响应式样式
-│   ├── js/main.js            导航、动态搜索、论文筛选等交互
+│   ├── js/main.js            导航、论文筛选等交互
 │   ├── img/
 │   │   ├── team/             成员照片
-│   │   ├── news.svg          最新动态共用的方形封面插图
+│   │   ├── news.svg          精选论文共用的方形封面插图
 │   │   ├── portfolio/        历史论文配图
 │   │   └── …                 标志、首页背景、网站图标
 │   └── vendor/               Bootstrap、AOS 等第三方资源
@@ -55,7 +55,7 @@ CCET_web/
 | 右上角 GeoInt | `geoint-link` | 期刊主页链接 |
 | 首页 Home | `id="hero"` | 首页标题、介绍、背景图引用 |
 | 简介 About | `id="about"` | Vision 和 Mission |
-| 动态 News | `id="services"` | 研究项目、招聘、征稿等动态的封面、短标题和年份 |
+| 动态 News | `id="news-list"` | 获奖、招聘、征稿等消息的标题、链接和简短说明 |
 | 论文 Publications | `id="publications"` | 论文分类、题名、作者、期刊、年份和链接 |
 | 期刊 Journal | `id="journal"` | 封面文件为 `assets/img/geoint-cover.jpg`。更换时更新图片尺寸和 `alt` 中的卷期。改网址时同步更新封面、期刊名和右上角 GeoInt 三处链接 |
 | 成员 People | `id="team"` | 姓名、职称、单位、照片、排列顺序 |
@@ -67,13 +67,7 @@ Contact 中目前仍有 `TBD` 联系方式占位文字，取得确认的信息�
 
 ### 更新 News
 
-首页卡片下方的 Browse all news 展开往期动态。将旧消息移到 `id="news-archive"` 的列表时，参照已有条目填写年份、链接、标题和来源。搜索同时匹配首页卡片和往期动态。
-
-在 `id="news-list"` 中复制一条完整的 `<li>`，将新动态放在前面。保留往年条目，访客可以按标题、年份和链接的 `title` 描述搜索。
-
-1. 把 `href` 换成项目主页、正式征稿通知、论文或站内锚点。外部链接可沿用现有的 `target` 和 `rel`，站内跳转参照招聘条目。
-2. 新封面可直接使用放在 `assets/img/` 下的正方形 WebP 图片，将 `img` 的整个 `src` 换成新路径，无需修改共用的 `news.svg`。
-3. 更新短标题、`title` 中的完整说明、`time` 中的年份和 `datetime` 日期。长期信息可用 `<span>Ongoing</span>`。有截止日期的征稿请在说明中注明截止时间，到期后及时更新。
+在 `index.html` 的 `id="news-list"` 下复制一整个 `<li>`，把最新消息放在前面。用 `<a>` 填写标题和链接，用 `<p>` 写一句说明，可加日期。招聘消息链接到 `#hiring`。News 使用纯文字列表，论文放在 Publications。
 
 ### 修改或新增成员
 
@@ -110,7 +104,7 @@ Contact 中目前仍有 `TBD` 联系方式占位文字，取得确认的信息�
    在 `<li class="...">` 中按主题填写 `filter-energy-transition`（能源转型）、`filter-climate-change`（气候变化）或 `filter-risk-management`（风险管理）。多个主题用空格分隔。All 自动显示全部论文。
 2. `data-members` 填写团队成员标识，例如 `rui-zhu`。多人合著时以空格分隔标识，同一篇只录入一次。为首次收录的成员在上方 `<select>` 中添加对应的 `<option>`，确保 `value` 与标识一致。
 3. 标题链接 `href` 使用 DOI、期刊页面或 `rui-zhu/pdf/` 中的文件路径。已接收论文和预印本放在 `.publication-pending` 里，标明 Accepted 或 Preprint。正式发表后移至上面的列表，核对最终题名、作者、年份和 DOI，避免重复。
-4. 如需在首页精选展示，将已发表条目复制到 `index.html` 的 `id="publications"` 下。若 News 也引用了这篇论文，请同步核对链接。顶部和页脚的 Publications、首页栏目标题和 Browse all publications 均指向团队论文页。
+4. 首页精选请在 `index.html` 的 `publication-grid` 中复制一张卡片，保留对应的主题分类，更新论文链接、`title` 中的完整题名和期刊、短标题及 `time` 年份。封面可使用 `assets/img/news.svg#...` 中已有的插图或单独的正方形图片。所有 Publications 入口和 Browse all publications 均指向 `publications.html`。
 
 ### 调整外观
 
@@ -182,7 +176,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 - [ ] 姓名、职称、单位、论文及联系方式准确。
 - [ ] 所有图片正常显示；成员顺序与头像裁剪正确。
-- [ ] 导航、动态搜索、论文筛选、PDF 和外部链接可用。
+- [ ] 导航、新闻链接、论文筛选、PDF 和外部链接可用。
 - [ ] 缩窄浏览器窗口或使用手机视图后，没有明显重叠或横向溢出。
 - [ ] 文件路径使用 `/`，且大小写与真实文件名一致；没有 `C:\`、`F:\` 或 `file:///` 等本地路径。
 - [ ] 提交中仅包含需要公开的网站文件，没有无关草稿、原始简历或凭据。
@@ -205,7 +199,6 @@ python -m http.server 8000 --bind 127.0.0.1
 | 图片或 PDF 在线上打不开 | 文件是否提交；路径及大小写是否完全一致 |
 | 修改了照片，但仍显示旧图 | 检查是否仍有旧的 `srcset`，等待部署并强制刷新。必要时更换文件名并同步更新 `src` |
 | 成员排序不对 | 检查完整卡片在 HTML 中的先后顺序，而非动画延迟 |
-| 动态搜索不到某条内容 | 检查短标题、年份和对应链接的 `title` 描述 |
 | 域名打不开 | 先检查 Pages 部署与域名验证状态，再由域名管理员检查 DNS |
 
 改错时优先通过新的提交恢复正确内容。可以从文件历史中找到旧版，将需要恢复的部分提交为一次新修改；通过 Pull Request 合并的改动，也可在 GitHub 提供 **Revert** 按钮时创建回退申请。恢复进入 `main` 并部署后生效，不要用强制推送覆盖共享历史。
