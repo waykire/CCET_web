@@ -144,4 +144,34 @@
       <path d="M14 16h29m-29 0v29m131-29h-29m29 0v29M14 144h29m-29 0v-29m131 29h-29m29 0v-29" stroke="#b4fff1" stroke-width="3"/>
     </g>
   </g>
+
+  <g id="night">
+    <rect width="160" height="160" fill="#151539"/>
+    <circle cx="39" cy="34" r="19" fill="#ffc774"/>
+    <path fill="#3b3872" d="M0 91V65H30V79H45V44H67V70H88V28H119V81H160V160H0Z"/>
+    <path fill="#101631" d="M0 160V85H22V68H52V106H70V53H101V91H114V60H147V103H160V160Z"/>
+    <path fill="none" stroke="#ffdd8b" stroke-width="4" stroke-dasharray="5 5" d="M27 77h21M27 85h21M27 94h15M75 61h21M75 69h12M75 85h21M120 76h23M120 84h16M120 92h23"/>
+    <path fill="none" stroke="#ee7980" stroke-width="4" d="M-6 148Q12 115 82 121T164 107"/>
+    <path fill="none" stroke="#f7c582" stroke-width="3" d="M-6 159Q12 123 82 129T164 115"/>
+  </g>
+
+  <g id="risk">
+    <rect width="160" height="160" fill="#502039"/>
+    <rect width="160" height="160" fill="url(#block)" opacity=".7"/>
+    <path fill="#ff9853" d="M64 32h32v32H64zM96 64h32v32H96zM32 96h32v32H32z"/>
+    <path fill="#ed5156" d="M64 64h32v32H64zM32 32h32v32H32zM96 96h32v32H96z"/>
+    <path stroke="#f3bca2" opacity=".55" d="M32 0v160M64 0v160M96 0v160M128 0v160M0 32h160M0 64h160M0 96h160M0 128h160"/>
+    <g fill="none" stroke="#ffe6bd" stroke-width="2">
+      <circle cx="80" cy="80" r="21"/><circle cx="80" cy="80" r="53"/>
+    </g>
+    <circle cx="80" cy="80" r="6" fill="#fff5d6"/>
+  </g>
+
+  <g id="wind">
+    <rect width="160" height="160" fill="url(#tide)"/>
+    <path fill="#bde7d9" d="M0 160V86H21V66H43V115H82V88H108V50H137V70H160V160Z"/>
+    <path fill="#155069" d="M0 160V117H25V94H57V135H79V116H110V74H136V111H160V160Z"/>
+    <path fill="none" stroke="#edfce9" stroke-linecap="round" stroke-width="4" d="M-4 34H64a11 11 0 1 0-11-11M-4 45H119a14 14 0 1 0-14-14M-4 56H76a13 13 0 1 1-13 13"/>
+    <path fill="none" stroke="#73d7d4" stroke-width="3" d="M-6 146Q39 110 84 137T168 125M-6 155Q39 119 84 146T168 134"/>
+  </g>
 </svg>

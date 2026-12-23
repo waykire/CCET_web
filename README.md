@@ -104,7 +104,8 @@ Contact 中目前仍有 `TBD` 联系方式占位文字，取得确认的信息�
    在 `<li class="...">` 中按主题填写 `filter-energy-transition`（能源转型）、`filter-climate-change`（气候变化）或 `filter-risk-management`（风险管理）。多个主题用空格分隔。All 自动显示全部论文。
 2. `data-members` 填写团队成员标识，例如 `rui-zhu`。多人合著时以空格分隔标识，同一篇只录入一次。为首次收录的成员在上方 `<select>` 中添加对应的 `<option>`，确保 `value` 与标识一致。
 3. 标题链接 `href` 使用 DOI、期刊页面或 `rui-zhu/pdf/` 中的文件路径。已接收论文和预印本放在 `.publication-pending` 里，标明 Accepted 或 Preprint。正式发表后移至上面的列表，核对最终题名、作者、年份和 DOI，避免重复。
-4. 首页精选请在 `index.html` 的 `publication-grid` 中复制一张卡片，保留对应的主题分类，更新论文链接、`title` 中的完整题名和期刊、短标题及 `time` 年份。封面可使用 `assets/img/news.svg#...` 中已有的插图或单独的正方形图片。所有 Publications 入口和 Browse all publications 均指向 `publications.html`。
+4. 首页 `index.html` 中的 `publication-grid` 只展示最新 10 篇已发表论文。按正式卷期年月倒序排列，全年连续出版的期刊按上线年月，同月按上线时间倒序。新增时按顺序插入卡片，把超出 10 篇的旧卡片从首页移出，保留在 `publications.html`。
+5. 复制现有卡片后，核对主题分类、论文链接、`title` 中的完整题名和期刊、短标题及配图。用 `<time datetime="2026-11">2026</time>` 记录年月并显示年份。配图可复用 `assets/img/news.svg` 中的插图或使用单独的正方形图片。
 
 ### 调整外观
 
