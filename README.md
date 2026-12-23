@@ -53,7 +53,7 @@ CCET_web/
 | 右上角 GeoInt | `geoint-link` | 期刊主页链接 |
 | 首页 Home | `id="hero"` | 首页标题、介绍、背景图引用 |
 | 简介 About | `id="about"` | Vision 和 Mission |
-| 动态 Latest News | `id="services"` | 按日期倒序排列，更新日期、标题链接和摘要 |
+| 动态 Latest News | `id="services"` | 左侧列最新动态，右侧按年份展开往期动态 |
 | 论文 Publications | `id="publications"` | 论文标题、配图、摘要、链接和分类 |
 | 成员 People | `id="team"` | 姓名、职称、单位、照片、排列顺序 |
 | 联系 Contact | `id="contact"` | 地址、邮箱、电话、社交账号 |
@@ -61,6 +61,10 @@ CCET_web/
 | 页脚 | `id="footer"` | 单位名称、版权信息、底部链接 |
 
 Contact 中目前仍有 `TBD` 联系方式占位文字，取得确认的信息后再更新。
+
+### 更新 Latest News
+
+在 `id="services"` 中复制一条完整的 `<li>`，更新标题、链接、刊物、`datetime` 和显示日期。论文动态按首次在线发表日期倒序排列。每年将往期条目放进对应年份的 `<details>`，新年份可复制已有年份并修改 `<summary>`。新闻归档可以追溯到 2026 年以前。
 
 ### 修改或新增成员
 
@@ -80,7 +84,7 @@ Contact 中目前仍有 `TBD` 联系方式占位文字，取得确认的信息�
 ```
 
 1. 将照片放入 `assets/img/team/`，使用清楚的英文文件名，例如 `givenname-surname-uniform.webp`。
-2. 修改 `img` 的 `src` 路径和 `alt` 姓名，以及 `h3`、`member-role`、`member-affiliation`。
+2. 修改 `img` 的 `src` 路径和 `alt` 姓名，以及 `h3`、`member-role`、`member-affiliation`。**换照片时请同时更新或移除旧的 `srcset`**。现有卡片在 `srcset` 内嵌约 220 像素宽的 WebP 缩略图，浏览器会优先使用它。也可直接采用上方示例，使用单独的图片文件。
 3. 需要换行时使用 `<br>`，不要破坏已有 HTML 标签。
 4. 卡片在 HTML 中的先后顺序就是显示顺序。桌面宽屏每行三位，较窄屏幕会自动调整；要放在第一行第三位，就将完整卡片放在第三个位置。
 5. `data-aos-delay` 仅控制动画延迟，不控制成员排序。新增卡片时可参照相邻值设置。
@@ -193,7 +197,7 @@ python -m http.server 8000 --bind 127.0.0.1
 | 本地改了，线上没变化 | 是否已推送；改动是否进入 `main`；Pages 部署是否完成 |
 | GitHub 已更新，本地还是旧内容 | 本地切换到 `main` 后同步；先处理未提交改动 |
 | 图片或 PDF 在线上打不开 | 文件是否提交；路径及大小写是否完全一致 |
-| 修改了照片，但仍显示旧图 | 等待部署并强制刷新；必要时更换文件名，同时更新 `src` |
+| 修改了照片，但仍显示旧图 | 检查是否仍有旧的内嵌 `srcset`，等待部署并强制刷新；必要时更换文件名，同时更新 `src` |
 | 成员排序不对 | 检查完整卡片在 HTML 中的先后顺序，而非动画延迟 |
 | 新论文不出现在某分类 | 卡片上的 `filter-*` 是否匹配筛选按钮 |
 | 域名打不开 | 先检查 Pages 部署与域名验证状态，再由域名管理员检查 DNS |
