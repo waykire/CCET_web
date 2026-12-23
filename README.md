@@ -33,10 +33,11 @@ CCET_web/
 ├── .nojekyll                 告诉 GitHub Pages 跳过 Jekyll 处理
 ├── assets/
 │   ├── css/main.css          页面布局、颜色、字体和响应式样式
-│   ├── js/main.js            导航、动画、论文筛选等交互
+│   ├── js/main.js            导航、动态搜索等交互
 │   ├── img/
 │   │   ├── team/             成员照片
-│   │   ├── portfolio/        论文配图
+│   │   ├── news.svg          最新动态共用的方形封面插图
+│   │   ├── portfolio/        历史论文配图
 │   │   └── …                 标志、首页背景、网站图标
 │   └── vendor/               Bootstrap、AOS 等第三方资源
 └── rui-zhu/pdf/               网页使用的论文 PDF（沿用现有目录名）
@@ -53,8 +54,8 @@ CCET_web/
 | 右上角 GeoInt | `geoint-link` | 期刊主页链接 |
 | 首页 Home | `id="hero"` | 首页标题、介绍、背景图引用 |
 | 简介 About | `id="about"` | Vision 和 Mission |
-| 动态 Latest News | `id="services"` | 左侧列最新动态，右侧按年份展开往期动态 |
-| 论文 Publications | `id="publications"` | 论文标题、配图、摘要、链接和分类 |
+| 动态 Latest News | `id="services"` | 研究项目、招聘、征稿等动态的封面、短标题和年份 |
+| 论文 Publications | `id="publications"` | 论文题名、作者、期刊、年份和链接 |
 | 成员 People | `id="team"` | 姓名、职称、单位、照片、排列顺序 |
 | 联系 Contact | `id="contact"` | 地址、邮箱、电话、社交账号 |
 | 招聘 Hiring | `id="hiring"` | 招聘要求、岗位及人数 |
@@ -64,7 +65,11 @@ Contact 中目前仍有 `TBD` 联系方式占位文字，取得确认的信息�
 
 ### 更新 Latest News
 
-在 `id="services"` 中复制一条完整的 `<li>`，更新标题、链接、刊物、`datetime` 和显示日期。论文动态按首次在线发表日期倒序排列。每年将往期条目放进对应年份的 `<details>`，新年份可复制已有年份并修改 `<summary>`。新闻归档可以追溯到 2026 年以前。
+在 `id="news-list"` 中复制一条完整的 `<li>`，将新动态放在前面。保留往年条目，访客可以按标题、年份和链接的 `title` 描述搜索。
+
+1. 把 `href` 换成项目主页、正式征稿通知、论文或站内锚点。外部链接可沿用现有的 `target` 和 `rel`，站内跳转参照招聘条目。
+2. 新封面可直接使用放在 `assets/img/` 下的正方形 WebP 图片，将 `img` 的整个 `src` 换成新路径，无需修改共用的 `news.svg`。
+3. 更新短标题、`title` 中的完整说明、`time` 中的年份和 `datetime` 日期。长期信息可用 `<span>Ongoing</span>`。有截止日期的征稿请在说明中注明截止时间，到期后及时更新。
 
 ### 修改或新增成员
 
@@ -97,18 +102,9 @@ Contact 中目前仍有 `TBD` 联系方式占位文字，取得确认的信息�
 
 首页仅展示 2026 年及以后发表的论文。添加前核对发表年份，按时间从新到旧排列。
 
-1. 在 `id="publications"` 内复制一整个 `portfolio-item isotope-item` 卡片。
-2. 将配图放入 `assets/img/portfolio/`；需要提供 PDF 时放入 `rui-zhu/pdf/`，也可直接使用 DOI 或期刊页面链接。
-3. 同时更新图片链接和标题链接两处 `href`，以及图片 `src`、`alt`、论文标题和介绍文字。
-4. 为卡片保留适用的分类，可使用一个或多个：
-
-   - `filter-energy-transition`
-   - `filter-climate-change`
-   - `filter-risk-management`
-
-5. 如果 Latest News 栏目也引用了这篇论文，搜索旧文件名或旧 URL，核对所有引用位置。
-
-增加全新分类时，需同时更新筛选按钮的 `data-filter` 和卡片上的对应 class。只增加论文时通常不需要修改 JavaScript。
+1. 在 `id="publications"` 的列表中复制一整个 `<li>`，更新完整题名、署名顺序、期刊和年份。无需配图。
+2. 标题链接 `href` 使用 DOI、期刊页面或 `rui-zhu/pdf/` 中的文件路径。
+3. 如果 Latest News 也引用了这篇论文，请同步核对链接。列表下方的 Browse all publications 链接通向完整论文页。
 
 ### 调整外观
 
@@ -176,7 +172,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 - [ ] 姓名、职称、单位、论文及联系方式准确。
 - [ ] 所有图片正常显示；成员顺序与头像裁剪正确。
-- [ ] 导航、论文筛选、PDF 和外部链接可用。
+- [ ] 导航、动态搜索、PDF 和外部链接可用。
 - [ ] 缩窄浏览器窗口或使用手机视图后，没有明显重叠或横向溢出。
 - [ ] 文件路径使用 `/`，且大小写与真实文件名一致；没有 `C:\`、`F:\` 或 `file:///` 等本地路径。
 - [ ] 提交中仅包含需要公开的网站文件，没有无关草稿、原始简历或凭据。
@@ -199,7 +195,7 @@ python -m http.server 8000 --bind 127.0.0.1
 | 图片或 PDF 在线上打不开 | 文件是否提交；路径及大小写是否完全一致 |
 | 修改了照片，但仍显示旧图 | 检查是否仍有旧的内嵌 `srcset`，等待部署并强制刷新；必要时更换文件名，同时更新 `src` |
 | 成员排序不对 | 检查完整卡片在 HTML 中的先后顺序，而非动画延迟 |
-| 新论文不出现在某分类 | 卡片上的 `filter-*` 是否匹配筛选按钮 |
+| 动态搜索不到某条内容 | 检查短标题、年份和对应链接的 `title` 描述 |
 | 域名打不开 | 先检查 Pages 部署与域名验证状态，再由域名管理员检查 DNS |
 
 改错时优先通过新的提交恢复正确内容。可以从文件历史中找到旧版，将需要恢复的部分提交为一次新修改；通过 Pull Request 合并的改动，也可在 GitHub 提供 **Revert** 按钮时创建回退申请。恢复进入 `main` 并部署后生效，不要用强制推送覆盖共享历史。

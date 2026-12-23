@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <style>svg > g {display:none} svg > g:target {display:inline}</style>
+  <defs>
+    <linearGradient id="dawn" x2=".25" y2="1">
+      <stop stop-color="#352854"/><stop offset="1" stop-color="#ff925c"/>
+    </linearGradient>
+    <linearGradient id="tide" x2=".45" y2="1">
+      <stop stop-color="#164567"/><stop offset="1" stop-color="#8dd3c2"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#ccfc66"/><stop offset=".42" stop-color="#3eb494"/><stop offset="1" stop-color="#072443"/>
+    </radialGradient>
+    <pattern id="cells" width="26" height="17" patternUnits="userSpaceOnUse">
+      <rect width="26" height="17" fill="#172555" stroke="#9cc5f5" stroke-width="1.3"/>
+      <path d="M6 0v17m7 0V0m7 0v17" stroke="#50689e" stroke-width=".8"/>
+    </pattern>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#ebfffc"/>
+    </pattern>
+    <pattern id="block" width="36" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+      <path d="M1 2h8v23H1zM11 2h20v8H11zM11 12h9v13h-9zM22 12h9v13h-9z" fill="#36566b"/>
+    </pattern>
+    <g id="turbine" fill="#f8ecd0">
+      <path d="M-1 0l-2 87h6L1 0M0 0l-4-17 4-39 1 56M0 0l16 6 32 22-49-27M0 0l-13 11-35 17L0-1"/>
+      <circle r="3.5"/>
+    </g>
+    <g id="car">
+      <rect x="-13" y="-26" width="26" height="52" rx="9" fill="currentColor"/>
+      <path fill="#122438" d="M-10-14q10-5 20 0L7-5H-7zM-7 11H7l3 6q-10 4-20 0zM-11-10l3 6v13l-3 5zM11-10L8-4V9l3 5z"/>
+      <path stroke="white" stroke-width="2" d="M-9-22l4-1m14 1-4-1"/>
+    </g>
+    <g id="roof">
+      <path fill="#b8edd3" d="M0 0l23-12L46 0 23 12z"/>
+      <path fill="#308787" d="M0 0l23 12v50L0 50z"/>
+      <path fill="#104158" d="M46 0L23 12v50l23-12z"/>
+      <path fill="#142d55" d="M6 0l17-9L40 0 23 9z"/>
+      <path stroke="#80fed7" stroke-width=".7" d="M12-3l17 9m6-3-17-9M14 4l17-9"/>
+    </g>
+  </defs>
+
+  <g id="solar-ev">
+    <rect width="160" height="160" fill="url(#dawn)"/>
+    <circle cx="111" cy="54" r="32" fill="#ffda83"/>
+    <path d="M0 70l24-11 37 13 66-14 33 6v96H0z" fill="#362f5d"/>
+    <path d="M0 83h160v77H0z" fill="#101731"/>
+    <g transform="translate(16 45) skewX(-23)">
+      <rect width="104" height="51" fill="url(#cells)" stroke="#b0c9ef" stroke-width="2"/>
+    </g>
+    <path d="M30 98v26q0 11 13 11h12" fill="none" stroke="#ffcf70" stroke-width="3"/>
+    <path d="M51 132l3-14 17-3 14-13h32l16 13 16 5 3 13z" fill="#f8d5a4"/>
+    <path d="M78 115l10-10h11v10zm25 0v-10h12l13 10z" fill="#423857"/>
+    <g fill="#101731" stroke="#f8d5a4" stroke-width="3"><circle cx="71" cy="133" r="9"/><circle cx="133" cy="133" r="9"/></g>
+  </g>
+
+  <g id="birds">
+    <rect width="160" height="160" fill="url(#tide)"/>
+    <circle cx="47" cy="62" r="32" fill="#ffb88b"/>
+    <use href="#turbine" transform="translate(109 57) scale(.85)"/>
+    <use href="#turbine" transform="translate(64 95) scale(.4)"/>
+    <path d="M0 116q40-5 78 0t82-2v46H0" fill="#196073"/>
+    <path d="M0 136l68-7-45-4 137-4M42 149l118-9" stroke="#a7d8c6" fill="none"/>
+    <path fill="#0a2335" d="M-9 31Q20 29 43 52Q65 34 89 42Q62 44 42 62Q21 41-9 31M45 81Q65 78 77 88Q94 76 111 84Q92 83 77 95Q67 87 45 81M7 88q12-1 19 6 10-6 19-3-10 0-19 7z"/>
+  </g>
+
+  <g id="join">
+    <rect width="160" height="160" fill="#134d42"/>
+    <circle cx="133" cy="133" r="104" fill="url(#halo)"/>
+    <circle cx="133" cy="133" r="72" fill="url(#dots)" opacity=".58"/>
+    <text fill="#edffbb" font-family="Arial,sans-serif" font-size="30" font-weight="bold" letter-spacing="-1.3" x="12" y="38">JOIN<tspan x="12" dy="29">CCETRC</tspan></text>
+    <path d="M115 142l28-28m-26 0h26v26" stroke="#fff" fill="none" stroke-width="4"/>
+  </g>
+
+  <g id="facades">
+    <rect width="160" height="160" fill="#c5b6f1"/>
+    <circle cx="37" cy="38" r="22" fill="#ffe9ad"/>
+    <path d="M0 89l57-20v91H0z" fill="#8768aa"/>
+    <path d="M28 160V58l81-32v134" fill="url(#cells)" transform="skewY(-13) translate(0 20)"/>
+    <path d="M109 21l51 41v98h-51" fill="#22203f"/>
+    <path d="M116 28v132m10-125v125m10-116v116m10-108v108m10-100v100" stroke="#5e4a8a" stroke-width="3"/>
+  </g>
+
+  <g id="roadside">
+    <rect width="160" height="160" fill="#7e985a"/>
+    <g transform="rotate(33 80 80)">
+      <rect x="19" y="-60" width="122" height="290" fill="#d4d4b9"/>
+      <rect x="25" y="-60" width="110" height="290" fill="#363d40"/>
+      <path d="M66-60v290" stroke="white" stroke-dasharray="12 12"/>
+      <path d="M98-60v290" stroke="#eee"/>
+      <path d="M100 9h33v61h-33z" fill="#397e66"/>
+      <use href="#car" transform="translate(116 39)" color="#d9fd70"/>
+      <use href="#car" transform="translate(80 114)" color="#d7dfdd"/>
+      <use href="#car" transform="translate(45 56) rotate(180)" color="#ea9057"/>
+      <path d="M141 21q-20-5-21 3" fill="none" stroke="#c3f390" stroke-width="2"/>
+      <rect x="136" y="15" width="10" height="13" fill="#fff"/>
+    </g>
+  </g>
+
+  <g id="shade">
+    <rect width="160" height="160" fill="#f6ba62"/>
+    <path d="M0 0h29v100H0M112 18l48-18v103h-48z" fill="#aa5a37"/>
+    <path d="M0 95h160v65H0z" fill="#ffe1a2"/>
+    <path d="M0 97h50l72 63H0zM94 95h66v37z" fill="#714442"/>
+    <path d="M64 65v48m0-35-18-19m18 29 25-33" stroke="#3f3730" stroke-width="5"/>
+    <g fill="#234b40"><circle cx="39" cy="45" r="29"/><circle cx="65" cy="29" r="28"/><circle cx="85" cy="44" r="28"/><circle cx="58" cy="51" r="24"/></g>
+    <path d="M63 113l42 32" stroke="#433237" stroke-width="6"/>
+    <ellipse cx="135" cy="149" rx="55" ry="21" fill="#433237"/>
+  </g>
+
+  <g id="city">
+    <rect width="160" height="160" fill="#89ccc2"/>
+    <circle cx="119" cy="30" r="19" fill="#fcf7ac"/>
+    <use href="#roof" x="-8" y="45"/><use href="#roof" x="38" y="30"/><use href="#roof" x="86" y="65"/><use href="#roof" x="133" y="40"/>
+    <use href="#roof" x="13" y="75"/><use href="#roof" x="60" y="57"/><use href="#roof" x="107" y="98"/>
+    <use href="#roof" x="-11" y="104"/><use href="#roof" x="36" y="99"/><use href="#roof" x="83" y="118"/><use href="#roof" x="130" y="130"/>
+    <use href="#roof" x="12" y="140"/><use href="#roof" x="59" y="154"/>
+  </g>
+
+  <g id="ev">
+    <rect width="160" height="160" fill="#241638"/>
+    <g fill="none" stroke-linecap="round" stroke-width="3">
+      <path stroke="#86529d" d="M27 131V-4m0 53H0m27-22 83 83h50M81 160V2m-12 105h-75m128-66v119"/>
+      <path stroke="#fc8269" d="M0 75h56l59-59h48"/>
+      <path stroke="#54efd4" d="M0 92h76l33-33h56M89 160V79"/>
+    </g>
+    <g color="#52eed9"><use href="#car" transform="translate(108 61) scale(.82) rotate(44)"/><use href="#car" transform="translate(34 93) scale(.82) rotate(90)"/></g>
+    <use href="#car" color="#fc8269" transform="translate(66 65) scale(.82) rotate(44)"/>
+    <g fill="#fff"><circle cx="89" cy="112" r="4"/><circle cx="27" cy="75" r="4"/><circle cx="120" cy="16" r="4"/></g>
+  </g>
+
+  <g id="rooftops">
+    <rect width="160" height="160" fill="#a4334a"/>
+    <circle cx="80" cy="80" r="63" fill="url(#dots)"/>
+    <path d="M0 110l46-42 40 35 31-29 43 37v49H0z" fill="#330f36"/>
+    <path d="M-8 111l54-47 44 39 28-27 47 35" stroke="#ffcf98" stroke-width="5" fill="none"/>
+    <path d="M46 78l34 30H12zM118 87l24 22H95z" fill="#ff8e6d"/>
+  </g>
+
+  <g id="mapping">
+    <rect width="160" height="160" fill="#111d2e"/>
+    <rect width="160" height="160" fill="url(#block)"/>
+    <path d="M0 8L160 121M14 160L102 0" stroke="#10182e" stroke-width="8"/>
+    <g transform="rotate(25 80 80)" fill="#34ffbd">
+      <path d="M26 59h9v16h-9zM40 59h19v7H40zM70 93h18v8H70zM112 82h8v22h-8zM86 44h23v9H86z"/>
+      <path d="M14 16h29m-29 0v29m131-29h-29m29 0v29M14 144h29m-29 0v-29m131 29h-29m29 0v-29" stroke="#b4fff1" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

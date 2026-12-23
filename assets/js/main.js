@@ -79,21 +79,21 @@
   toggleScrollTop();
   document.addEventListener('scroll', toggleScrollTop);
 
-  // Filter the responsive grid immediately, even while publication images load.
-  document.querySelectorAll('.isotope-layout').forEach(layout => {
-    const items = layout.querySelectorAll('.isotope-item');
-    const filters = layout.querySelectorAll('.isotope-filters [data-filter]');
-    filters.forEach(filter => {
-      filter.addEventListener('click', () => {
-        filters.forEach(option => option.classList.toggle('filter-active', option === filter));
-        items.forEach(item => item.classList.toggle('d-none', !item.matches(filter.dataset.filter)));
-        window.AOS?.refresh();
-      });
+  // Include full titles and journal names when searching the archive.
+  const search = document.querySelector('.news-search');
+  const newsItems = document.querySelectorAll('.news-list li');
+  const noResults = document.querySelector('.news [role="status"]');
+  search.hidden = false;
+  search.querySelector('input').addEventListener('input', (event) => {
+    const query = event.target.value.trim().toLowerCase();
+    let matches = 0;
+    newsItems.forEach(item => {
+      const text = item.textContent + ' ' + item.querySelector('a').title;
+      item.hidden = !text.toLowerCase().includes(query);
+      if (!item.hidden) matches++;
     });
-  });
-
-  document.querySelectorAll('.news details').forEach(year => {
-    year.addEventListener('toggle', () => window.AOS?.refresh());
+    noResults.hidden = matches > 0;
+    window.AOS?.refresh();
   });
 
   /**
