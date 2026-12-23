@@ -966,21 +966,9 @@ section,
   padding: 30px max(2.1vw, 20px);
 }
 
-.news h2,
-.publications h2 {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 700;
-}
-
-.news-heading,
 .news-search {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 18px;
-}
-
-.news-search {
   gap: 6px;
   border-bottom: 1px solid currentColor;
   font-size: 13px;
