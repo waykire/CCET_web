@@ -81,7 +81,9 @@
 
   // Include full titles and journal names when searching the archive.
   const search = document.querySelector('.news-search');
-  const newsItems = document.querySelectorAll('.news-list li');
+  const newsItems = document.querySelectorAll('.news li');
+  const archive = document.querySelector('#news-archive');
+  archive.addEventListener('toggle', () => window.AOS?.refresh());
   const noResults = document.querySelector('.news [role="status"]');
   search.hidden = false;
   search.querySelector('input').addEventListener('input', (event) => {
@@ -92,6 +94,8 @@
       item.hidden = !text.toLowerCase().includes(query);
       if (!item.hidden) matches++;
     });
+    archive.hidden = !archive.querySelector('li:not([hidden])');
+    archive.open = !!query && !archive.hidden;
     noResults.hidden = matches > 0;
     window.AOS?.refresh();
   });

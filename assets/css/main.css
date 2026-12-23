@@ -290,6 +290,12 @@ h6 {
   border-radius: 50%;
 }
 
+/* Trim the outer rim of the 168 × 184 mark, leaving the lettering and base intact. */
+.header .logo .logo-ccetrc {
+  mask: radial-gradient(ellipse 41.67% 38.04% at 47.62% 40.49%, #000 99%, transparent 100%),
+        linear-gradient(#000 0 0) right bottom / 64% 72% no-repeat;
+}
+
 .header .logo h1 {
   font-size: 30px;
   margin: 0;
@@ -351,7 +357,6 @@ h6 {
     white-space: nowrap;
     transition: 0.3s;
     position: relative;
-    text-transform: uppercase;
   }
 
   .navmenu a i,
@@ -777,7 +782,6 @@ section,
   font-size: 32px;
   font-weight: 700;
   margin-bottom: 15px;
-  text-transform: uppercase;
 }
 
 .section-title p {
@@ -887,7 +891,6 @@ section,
 .about .content h3 {
   font-size: 2rem;
   font-weight: 700;
-  text-transform: uppercase;
 }
 
 .about .content ul {
@@ -1030,6 +1033,56 @@ section,
   opacity: 1;
 }
 
+.news summary,
+.news details a {
+  color: color-mix(in srgb, var(--accent-color), black 20%);
+  font-weight: 650;
+}
+
+.news summary {
+  list-style: none;
+  font-size: 14px;
+}
+
+.news summary::-webkit-details-marker {
+  display: none;
+}
+
+.news summary::after {
+  content: " ↓";
+}
+
+.news details[open] summary::after {
+  content: " ↑";
+}
+
+.news details ul {
+  max-width: 880px;
+  list-style: none;
+  margin: 16px auto 0;
+  padding: 0;
+}
+
+.news details li:not([hidden]) {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 14px;
+  border-top: 1px solid #e1e8e4;
+  padding: 14px 0;
+  font-size: 15px;
+}
+
+.news details time {
+  grid-row: span 2;
+  font-weight: 600;
+}
+
+.news details em {
+  font-size: 14px;
+}
+
+.news summary:is(:hover, :focus-visible),
+.news details a:is(:hover, :focus-visible),
 .news-list a:is(:hover, :focus-visible),
 .publications a:is(:hover, :focus-visible) {
   color: color-mix(in srgb, var(--accent-color), black 20%);
@@ -1176,6 +1229,7 @@ section,
   margin: 3px 0 0;
 }
 
+.news summary,
 .publication-more {
   display: block;
   width: fit-content;

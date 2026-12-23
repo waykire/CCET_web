@@ -23,7 +23,7 @@
   </style>
 
   <!-- Main CSS File -->
-  <link href="assets/css/main.css?v=journal-6" rel="stylesheet">
+  <link href="assets/css/main.css?v=news-7" rel="stylesheet">
 
 </head>
 
@@ -36,7 +36,7 @@
         <img src="assets/img/logo-nnu.png" alt="Nanjing Normal University">
         <img src="assets/img/logo-nnu-geography-white.png" class="logo-geography" alt="School of Geography, Nanjing Normal University">
         <img src="assets/img/logo-lab.png" alt="State Key Laboratory of Climate System Prediction and Risk Management">
-        <img src="assets/img/logo-ccetrc.png" alt="Climate Change and Energy Transition Research Centre">
+        <img src="assets/img/logo-ccetrc.png" class="logo-ccetrc" alt="Climate Change and Energy Transition Research Centre">
       </a>
 
       <nav id="navmenu" class="navmenu">
@@ -112,7 +112,7 @@
         <h2 id="news-heading">News</h2>
         <label class="news-search" hidden>
           <i class="bi bi-search" aria-hidden="true"></i>
-          <input type="search" aria-label="Search news by topic or year" aria-controls="news-list">
+          <input type="search" aria-label="Search news by topic or year" aria-controls="news-list news-archive">
         </label>
       </div>
       <ul id="news-list" class="news-list">
@@ -187,6 +187,21 @@
           </a>
         </li>
       </ul>
+      <details id="news-archive">
+        <summary>Browse all news</summary>
+        <ul>
+          <li>
+            <time datetime="2021">2021</time>
+            <a href="https://doi.org/10.1016/j.apenergy.2021.117132" target="_blank" rel="noopener noreferrer">Estimating rooftop solar potential across a city with deep learning</a>
+            <em>Applied Energy</em>
+          </li>
+          <li>
+            <time datetime="2020-10-05">2020</time>
+            <a href="https://news.mit.edu/2020/study-compares-scooter-sharing-bike-sharing-1005" target="_blank" rel="noopener noreferrer">Comparing the benefits of shared scooters and bicycles</a>
+            <em>MIT News</em>
+          </li>
+        </ul>
+      </details>
       <p role="status" hidden>No matching news. Try another topic or year.</p>
     </section>
 
@@ -420,9 +435,9 @@
                   <i class="bi bi-twitter-x" aria-hidden="true"></i>
                   <span><strong>@NNU_CCETRC</strong><small>X</small></span>
                 </a>
-                <a class="contact-social" href="https://www.linkedin.com/in/felix-rz/" target="_blank" rel="noopener noreferrer" aria-label="Felix Rui Zhu on LinkedIn">
+                <a class="contact-social" href="https://www.linkedin.com/groups/40974796/" target="_blank" rel="noopener noreferrer" aria-label="CCETRC LinkedIn group">
                   <i class="bi bi-linkedin" aria-hidden="true"></i>
-                  <span><strong>Felix Rui Zhu</strong><small>LinkedIn</small></span>
+                  <span><strong>CCETRC</strong><small>LinkedIn group</small></span>
                 </a>
               </div>
             </div>
@@ -459,7 +474,7 @@
   <!-- Scroll Top -->
   <a href="#hero" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Back to top"><i class="bi bi-arrow-up-short"></i></a>
 
-  <script src="assets/js/main.js?v=publications-4"></script>
+  <script src="assets/js/main.js?v=news-7"></script>
   <script async src="assets/vendor/aos/aos.js" onload="AOS.init({ duration: 600, easing: 'ease-in-out', once: true })"></script>
 
 </body>
