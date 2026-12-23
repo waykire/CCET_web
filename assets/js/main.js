@@ -96,6 +96,18 @@
     window.AOS?.refresh();
   });
 
+  const filters = document.querySelector('.publication-filters');
+  const topics = filters.querySelectorAll('button');
+  const papers = document.querySelectorAll('.publications li');
+  filters.hidden = false;
+  topics.forEach(topic => {
+    topic.addEventListener('click', () => {
+      topics.forEach(button => button.setAttribute('aria-pressed', button === topic));
+      papers.forEach(paper => paper.hidden = !paper.matches(topic.dataset.filter));
+      window.AOS?.refresh();
+    });
+  });
+
   /**
    * Navmenu Scrollspy
    */

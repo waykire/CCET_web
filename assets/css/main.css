@@ -1138,6 +1138,28 @@ section,
   line-height: 1.5;
 }
 
+.publication-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-top: 14px;
+}
+
+.publication-filters button {
+  padding: 6px 0;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--default-color);
+  font-weight: 600;
+}
+
+.publication-filters button:hover,
+.publication-filters button[aria-pressed="true"] {
+  color: color-mix(in srgb, var(--accent-color), black 20%);
+  border-color: var(--accent-color);
+}
+
 .publications ul {
   max-width: 880px;
   margin: 22px 0 0;
@@ -1145,7 +1167,7 @@ section,
   list-style: "→  ";
 }
 
-.publications li + li {
+.publications li:not([hidden]) ~ li {
   margin-top: 20px;
 }
 

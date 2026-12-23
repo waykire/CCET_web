@@ -23,7 +23,7 @@
   </style>
 
   <!-- Main CSS File -->
-  <link href="assets/css/main.css?v=news-3" rel="stylesheet">
+  <link href="assets/css/main.css?v=publications-4" rel="stylesheet">
 
 </head>
 
@@ -192,13 +192,19 @@
     <!-- Publications Section -->
     <section id="publications" class="publications section" aria-labelledby="publications-heading">
       <h2 id="publications-heading">Publications</h2>
+      <div class="publication-filters" role="group" aria-label="Filter publications" hidden>
+        <button type="button" data-filter="*" aria-pressed="true">All</button>
+        <button type="button" data-filter=".filter-energy-transition" aria-pressed="false">Energy Transition</button>
+        <button type="button" data-filter=".filter-climate-change" aria-pressed="false">Climate Change</button>
+        <button type="button" data-filter=".filter-risk-management" aria-pressed="false">Risk Management</button>
+      </div>
       <ul>
-        <li>
+        <li class="filter-energy-transition filter-climate-change">
           <a href="https://doi.org/10.1038/s41893-026-01854-3" target="_blank" rel="noopener noreferrer">Rooftop photovoltaic-powered electric vehicle charging for accelerated decarbonization</a>
           <p>You, L., Zhu, R., Santi, P., Ratti, C., Perera, A. T. D., Guo, Z., Huang, Z., Xing, S., Chen, M., Lü, G., Qin, Z., Yan, J.</p>
           <em>Nature Sustainability</em> · 2026
         </li>
-        <li>
+        <li class="filter-energy-transition filter-risk-management">
           <a href="rui-zhu/pdf/2026_Wind_waterbird_connectivity.pdf" target="_blank" rel="noopener noreferrer">Optimizing key patches can effectively mitigate the negative impacts of wind turbine deployment on the functional connectivity of waterbirds</a>
           <p>Dang, D., Li, X., Lyu, X., Liu, S., Cao, W., Liu, S., Su, N., Xie, S., Zhang, C.</p>
           <em>Applied Geography</em> · 2026
@@ -441,7 +447,7 @@
   <!-- Scroll Top -->
   <a href="#hero" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Back to top"><i class="bi bi-arrow-up-short"></i></a>
 
-  <script src="assets/js/main.js?v=news-2"></script>
+  <script src="assets/js/main.js?v=publications-4"></script>
   <script async src="assets/vendor/aos/aos.js" onload="AOS.init({ duration: 600, easing: 'ease-in-out', once: true })"></script>
 
 </body>

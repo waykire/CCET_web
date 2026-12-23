@@ -33,7 +33,7 @@ CCET_web/
 ├── .nojekyll                 告诉 GitHub Pages 跳过 Jekyll 处理
 ├── assets/
 │   ├── css/main.css          页面布局、颜色、字体和响应式样式
-│   ├── js/main.js            导航、动态搜索等交互
+│   ├── js/main.js            导航、动态搜索、论文筛选等交互
 │   ├── img/
 │   │   ├── team/             成员照片
 │   │   ├── news.svg          最新动态共用的方形封面插图
@@ -55,7 +55,7 @@ CCET_web/
 | 首页 Home | `id="hero"` | 首页标题、介绍、背景图引用 |
 | 简介 About | `id="about"` | Vision 和 Mission |
 | 动态 Latest News | `id="services"` | 研究项目、招聘、征稿等动态的封面、短标题和年份 |
-| 论文 Publications | `id="publications"` | 论文题名、作者、期刊、年份和链接 |
+| 论文 Publications | `id="publications"` | 论文分类、题名、作者、期刊、年份和链接 |
 | 成员 People | `id="team"` | 姓名、职称、单位、照片、排列顺序 |
 | 联系 Contact | `id="contact"` | 地址、邮箱、电话、社交账号 |
 | 招聘 Hiring | `id="hiring"` | 招聘要求、岗位及人数 |
@@ -103,6 +103,7 @@ Contact 中目前仍有 `TBD` 联系方式占位文字，取得确认的信息�
 首页仅展示 2026 年及以后发表的论文。添加前核对发表年份，按时间从新到旧排列。
 
 1. 在 `id="publications"` 的列表中复制一整个 `<li>`，更新完整题名、署名顺序、期刊和年份。无需配图。
+   在 `<li class="...">` 中按主题填写 `filter-energy-transition`（能源转型）、`filter-climate-change`（气候变化）或 `filter-risk-management`（风险管理）。多个主题用空格分隔。All 自动显示全部论文。
 2. 标题链接 `href` 使用 DOI、期刊页面或 `rui-zhu/pdf/` 中的文件路径。
 3. 如果 Latest News 也引用了这篇论文，请同步核对链接。列表下方的 Browse all publications 链接通向完整论文页。
 
@@ -172,7 +173,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 - [ ] 姓名、职称、单位、论文及联系方式准确。
 - [ ] 所有图片正常显示；成员顺序与头像裁剪正确。
-- [ ] 导航、动态搜索、PDF 和外部链接可用。
+- [ ] 导航、动态搜索、论文筛选、PDF 和外部链接可用。
 - [ ] 缩窄浏览器窗口或使用手机视图后，没有明显重叠或横向溢出。
 - [ ] 文件路径使用 `/`，且大小写与真实文件名一致；没有 `C:\`、`F:\` 或 `file:///` 等本地路径。
 - [ ] 提交中仅包含需要公开的网站文件，没有无关草稿、原始简历或凭据。
