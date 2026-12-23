@@ -963,14 +963,11 @@ section,
 --------------------------------------------------------------*/
 .news,
 .publications {
-  background: #050505;
-  color: #fff;
   padding: 30px max(2.1vw, 20px);
 }
 
 .news h2,
 .publications h2 {
-  color: inherit;
   margin: 0;
   font-size: 18px;
   font-weight: 700;
@@ -985,14 +982,12 @@ section,
 
 .news-search {
   gap: 6px;
-  color: #aab1b8;
-  border-bottom: 1px solid #777;
+  border-bottom: 1px solid currentColor;
   font-size: 13px;
 }
 
 .news-search:focus-within {
-  color: white;
-  border-color: #80dbc0;
+  color: var(--accent-color);
 }
 
 .news-search input {
@@ -1000,8 +995,7 @@ section,
   background: none;
   border: 0;
   outline: 0;
-  color: white;
-  color-scheme: dark;
+  color: var(--heading-color);
 }
 
 .news-list {
@@ -1018,7 +1012,7 @@ section,
   display: flex;
   flex-direction: column;
   height: 100%;
-  color: white;
+  color: var(--heading-color);
   font-size: clamp(12px, .8vw, 15px);
   font-weight: 600;
   line-height: 1.3;
@@ -1031,7 +1025,7 @@ section,
   aspect-ratio: 1;
   object-fit: cover;
   margin-bottom: 10px;
-  background: #152521;
+  background: #edf2ef;
   opacity: .82;
   transition: opacity .2s;
 }
@@ -1040,7 +1034,7 @@ section,
 .news-list span {
   margin-top: auto;
   padding-top: 5px;
-  color: #b7bfc3;
+  color: var(--default-color);
   font-weight: 400;
 }
 
@@ -1050,7 +1044,8 @@ section,
 
 .news-list a:is(:hover, :focus-visible),
 .publications a:is(:hover, :focus-visible) {
-  color: #80dbc0;
+  color: color-mix(in srgb, var(--accent-color), black 20%);
+  text-decoration: underline;
 }
 
 @media (max-width: 1199px) {
@@ -1148,26 +1143,28 @@ section,
   margin: 22px 0 0;
   padding-left: 21px;
   list-style: "→  ";
-  color: #aab1b8;
 }
 
 .publications li + li {
   margin-top: 20px;
 }
 
-.publications li::marker,
+.publications li::marker {
+  color: var(--accent-color);
+}
+
 .publications a {
-  color: #fff;
+  color: color-mix(in srgb, var(--accent-color), black 20%);
   font-weight: 650;
 }
 
 .publications li a {
+  color: var(--heading-color);
   font-size: 16px;
 }
 
 .publications p {
   margin: 3px 0 0;
-  color: #e1e6e9;
 }
 
 .publication-more {
