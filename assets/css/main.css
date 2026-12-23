@@ -232,6 +232,47 @@ h6 {
   z-index: 997;
 }
 
+.header .navmenu {
+  margin-left: auto;
+}
+
+.header .geoint-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 24px;
+  padding: 5px 12px;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  color: var(--nav-color);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.header .geoint-link i {
+  font-size: 12px;
+}
+
+.header .geoint-link:hover,
+.header .geoint-link:focus-visible {
+  color: #185e4a;
+  background: #fff;
+}
+
+@media (max-width: 1199px) {
+  .header .geoint-link {
+    order: 1;
+    margin-left: auto;
+    padding: 4px 8px;
+  }
+
+  .header .navmenu {
+    order: 2;
+    margin-left: 12px;
+  }
+}
+
 .header .logo {
   line-height: 1;
 }
@@ -779,37 +820,6 @@ section,
   margin-bottom: 0;
 }
 
-.services .research-keywords {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-}
-
-.services .research-keywords a {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 8px 13px;
-  color: var(--accent-color);
-  background: color-mix(in srgb, var(--accent-color), transparent 93%);
-  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 72%);
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 700;
-  transition: 0.3s ease;
-}
-
-.services .research-keywords a:hover {
-  color: var(--contrast-color);
-  background: var(--accent-color);
-  transform: translateY(-2px);
-}
-
-.services .research-keywords i {
-  font-size: 12px;
-}
-
 /*--------------------------------------------------------------
 # Hero Section
 --------------------------------------------------------------*/
@@ -984,85 +994,54 @@ section,
 }
 
 /*--------------------------------------------------------------
-# Services Section
+# Latest News Section
 --------------------------------------------------------------*/
-.services .service-item {
-  background-color: var(--surface-color);
-  padding: 50px 30px;
-  margin-top: 36px;
-  transition: all ease-in-out 0.3s;
-  position: relative;
-  border: 1px solid color-mix(in srgb, var(--default-color), transparent 85%);
-  text-align: center;
-  height: 100%;
+.news .news-item {
+  display: grid;
+  grid-template-columns: 165px 1fr;
+  gap: 24px;
+  padding: 26px 0;
+  border-top: 1px solid #dfe7e2;
 }
 
-.services .service-item .icon {
-  background: var(--accent-color);
-  color: var(--contrast-color);
+.news time {
+  color: #23735d;
+  font-size: 15px;
+  font-weight: 600;
+  padding-top: 3px;
+}
+
+.news h3 {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.news h3 a {
+  color: var(--heading-color);
+}
+
+.news h3 i {
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.news h3 a:hover,
+.news h3 a:focus-visible,
+.news h3 i {
+  color: var(--accent-color);
+}
+
+.news p {
   margin: 0;
-  width: 72px;
-  height: 72px;
-  border-radius: 50px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 20px;
-  font-size: 28px;
-  transition: ease-in-out 0.3s;
-  position: absolute;
-  top: -36px;
-  left: calc(50% - 36px);
-  border: 6px solid var(--background-color);
+  max-width: 85ch;
 }
 
-.services .service-item h3 {
-  font-weight: 700;
-  margin: 10px 0 15px 0;
-  font-size: 22px;
-  transition: ease-in-out 0.3s;
-}
-
-.services .service-item p {
-  line-height: 24px;
-  font-size: 14px;
-  margin-bottom: 18px;
-}
-
-.services .service-item .research-resource {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--accent-color);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
-.services .service-item .research-resource i {
-  font-size: 13px;
-  transition: transform 0.3s ease;
-}
-
-.services .service-item:hover .research-resource i {
-  transform: translate(2px, -2px);
-}
-
-.services .service-item:hover {
-  background: var(--background-color);
-}
-
-.services .service-item:hover h3 {
-  color: var(--accent-color);
-}
-
-.services .service-item:hover .icon {
-  background: var(--surface-color);
-  border: 2px solid var(--accent-color);
-}
-
-.services .service-item:hover .icon i {
-  color: var(--accent-color);
+@media (max-width: 767px) {
+  .news .news-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
 }
 
 /*--------------------------------------------------------------
@@ -1768,7 +1747,7 @@ section,
 
 @media (max-width: 575px) {
   .header .logo img {
-    max-height: 42px;
+    max-height: min(42px, 11vw);
     margin-right: 8px;
   }
 

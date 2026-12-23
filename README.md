@@ -50,9 +50,10 @@ CCET_web/
 
 | 网站栏目 | 搜索标记 | 常见修改 |
 | --- | --- | --- |
+| 右上角 GeoInt | `geoint-link` | 期刊主页链接 |
 | 首页 Home | `id="hero"` | 首页标题、介绍、背景图引用 |
-| 简介 About | `id="about"` | 研究中心简介 |
-| 研究 Research | `id="services"` | 研究方向、重点论文链接 |
+| 简介 About | `id="about"` | Vision 和 Mission |
+| 动态 Latest News | `id="services"` | 按日期倒序排列，更新日期、标题链接和摘要 |
 | 论文 Publications | `id="publications"` | 论文标题、配图、摘要、链接和分类 |
 | 成员 People | `id="team"` | 姓名、职称、单位、照片、排列顺序 |
 | 联系 Contact | `id="contact"` | 地址、邮箱、电话、社交账号 |
@@ -66,12 +67,12 @@ Contact 中目前仍有 `TBD` 联系方式占位文字，取得确认的信息�
 下面是现有成员卡片的结构，可复制整个外层 `div` 后修改：
 
 ```html
-<div class="col-lg-4 col-md-6 col-12" data-aos="fade-up" data-aos-delay="150">
+<div class="col-lg-4 col-md-6 col-12" data-aos="fade-up" data-aos-delay="100">
   <article class="team-member">
     <div class="pic"><img src="assets/img/team/shanchuan-guo-uniform.png" alt="Shanchuan Guo" loading="lazy"></div>
     <div class="member-info">
       <h3>Shanchuan Guo</h3>
-      <p class="member-role">Lecturer</p>
+      <p class="member-role">Associate Professor</p>
       <p class="member-affiliation">School of Geography<br>Nanjing Normal University</p>
     </div>
   </article>
@@ -84,11 +85,13 @@ Contact 中目前仍有 `TBD` 联系方式占位文字，取得确认的信息�
 4. 卡片在 HTML 中的先后顺序就是显示顺序。桌面宽屏每行三位，较窄屏幕会自动调整；要放在第一行第三位，就将完整卡片放在第三个位置。
 5. `data-aos-delay` 仅控制动画延迟，不控制成员排序。新增卡片时可参照相邻值设置。
 
-照片建议采用正方形、浅灰绿色背景、相近的人像大小与构图，例如 800 × 800 像素。页面会将照片裁成圆形并自适应显示，但 CSS 不会自动统一照片背景和人物比例，应先准备好图片。PNG 和 WebP 都可使用，优先控制体积并保持面部清晰。
+照片建议采用正方形、浅灰绿色背景、相近的人像大小与构图，例如 800 × 800 像素。页面会将照片裁成圆形并自适应显示，但 CSS 不会自动统一照片背景和人物比例，应先准备好图片。JPEG、PNG 和 WebP 都可使用，优先控制体积并保持面部清晰。
 
-当前 Guo 和 Dang 的职称均为 `Lecturer`；Guo 的单位为 `School of Geography / Nanjing Normal University`。实际人员信息调整应以确认后的内容为准。
+成员卡片中的职称和单位请按本人确认的信息填写。
 
 ### 修改或新增论文
+
+首页仅展示 2026 年及以后发表的论文。添加前核对发表年份，按时间从新到旧排列。
 
 1. 在 `id="publications"` 内复制一整个 `portfolio-item isotope-item` 卡片。
 2. 将配图放入 `assets/img/portfolio/`；需要提供 PDF 时放入 `rui-zhu/pdf/`，也可直接使用 DOI 或期刊页面链接。
@@ -98,9 +101,8 @@ Contact 中目前仍有 `TBD` 联系方式占位文字，取得确认的信息�
    - `filter-energy-transition`
    - `filter-climate-change`
    - `filter-risk-management`
-   - `filter-information-geography`
 
-5. 如果 Research 栏目也引用了这篇论文，搜索旧文件名或旧 URL，核对所有引用位置。
+5. 如果 Latest News 栏目也引用了这篇论文，搜索旧文件名或旧 URL，核对所有引用位置。
 
 增加全新分类时，需同时更新筛选按钮的 `data-filter` 和卡片上的对应 class。只增加论文时通常不需要修改 JavaScript。
 
