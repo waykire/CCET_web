@@ -21,8 +21,8 @@
   </style>
 
   <!-- Main CSS File -->
-  <link href="assets/css/main.css?v=fast-8" rel="stylesheet">
-  <script src="assets/js/main.js?v=fast-8" defer></script>
+  <link href="assets/css/main.css?v=wechat-9" rel="stylesheet">
+  <script src="assets/js/main.js?v=wechat-9" defer></script>
 
 </head>
 
@@ -249,7 +249,12 @@
     <section id="journal" class="journal section" aria-labelledby="journal-heading">
       <div class="container section-title pb-0">
         <h2 id="journal-heading">Journal</h2>
-        <p><a href="https://www.sciengine.com/GI/home" target="_blank" rel="noopener noreferrer">Geospatial Intelligence <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a> is an authoritative scholarly journal in the field of Geospatial Science, sponsored in partnership with China Science Publishing &amp; Media Ltd. and Nanjing Normal University.</p>
+        <div class="journal-intro">
+          <a href="https://www.sciengine.com/GI/home" target="_blank" rel="noopener noreferrer">
+            <img src="assets/img/geoint-cover.jpg" width="595" height="841" loading="lazy" decoding="async" alt="Geospatial Intelligence, Volume 1, Issue 1, December 2026">
+          </a>
+          <p><a href="https://www.sciengine.com/GI/home" target="_blank" rel="noopener noreferrer">Geospatial Intelligence <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a> is an authoritative scholarly journal in the field of Geospatial Science, sponsored in partnership with China Science Publishing &amp; Media Ltd. and Nanjing Normal University.</p>
+        </div>
       </div>
     </section>
 
@@ -431,10 +436,10 @@
             <div class="contact-channels h-100">
               <h3>Follow us</h3>
               <div class="contact-socials" aria-label="CCETRC social channels">
-                <span class="contact-social is-wechat" title="WeChat official account: Climate and Energy">
+                <a class="contact-social is-wechat" href="assets/img/wechat-ccet.jpg" aria-haspopup="dialog" aria-controls="wechat-card" title="Show the WeChat QR code">
                   <i class="bi bi-wechat" aria-hidden="true"></i>
                   <span><strong>Climate and Energy</strong><small>WeChat official account</small></span>
-                </span>
+                </a>
                 <a class="contact-social" href="https://x.com/NNU_CCETRC" target="_blank" rel="noopener noreferrer" aria-label="CCETRC on X">
                   <i class="bi bi-twitter-x" aria-hidden="true"></i>
                   <span><strong>@NNU_CCETRC</strong><small>X</small></span>
@@ -453,6 +458,12 @@
     </section><!-- /Contact Section -->
 
   </main>
+
+  <dialog id="wechat-card" aria-label="Climate and Energy on WeChat" closedby="any">
+    <form method="dialog">
+      <button type="submit" aria-label="Close"><i class="bi bi-x" aria-hidden="true"></i></button>
+    </form>
+  </dialog>
 
     <footer id="footer" class="footer dark-background">
     <div class="container">

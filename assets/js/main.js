@@ -64,6 +64,22 @@
     });
   });
 
+  const wechat = document.querySelector('.is-wechat');
+  const card = document.querySelector('#wechat-card');
+  if (card?.showModal) {
+    wechat.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (!card.querySelector('img')) {
+        const image = new Image(1074, 1431);
+        image.alt = 'Scan with WeChat to follow 气候与能源 (Climate and Energy)';
+        image.src = wechat.href;
+        card.append(image);
+      }
+      card.showModal();
+    });
+  }
+
   // Include full titles and journal names when searching the archive.
   const search = document.querySelector('.news-search');
   if (search) {

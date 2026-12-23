@@ -57,10 +57,10 @@ CCET_web/
 | 简介 About | `id="about"` | Vision 和 Mission |
 | 动态 News | `id="services"` | 研究项目、招聘、征稿等动态的封面、短标题和年份 |
 | 论文 Publications | `id="publications"` | 论文分类、题名、作者、期刊、年份和链接 |
-| 期刊 Journal | `id="journal"` | 期刊简介和主页链接，改网址时同步更新右上角 GeoInt |
+| 期刊 Journal | `id="journal"` | 封面文件为 `assets/img/geoint-cover.jpg`。更换时更新图片尺寸和 `alt` 中的卷期。改网址时同步更新封面、期刊名和右上角 GeoInt 三处链接 |
 | 成员 People | `id="team"` | 姓名、职称、单位、照片、排列顺序 |
 | 招聘 Hiring | `id="hiring"` | 招聘要求、岗位及人数 |
-| 联系 Contact | `id="contact"` | 地址、邮箱、电话、社交账号 |
+| 联系 Contact | `id="contact"` | 地址、邮箱、电话、社交账号。微信名片原图为 `assets/img/wechat-ccet.jpg`，换文件名时同步更新 `is-wechat` 链接 |
 | 页脚 | `id="footer"` | 单位名称、版权信息、底部链接 |
 
 Contact 中目前仍有 `TBD` 联系方式占位文字，取得确认的信息后再更新。
