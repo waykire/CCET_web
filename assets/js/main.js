@@ -9,18 +9,12 @@
 (function() {
   "use strict";
 
-  /**
-   * Apply .scrolled class to the body as the page is scrolled down
-   */
-  function toggleScrolled() {
-    const selectBody = document.querySelector('body');
-    const selectHeader = document.querySelector('#header');
-    if (!selectHeader.classList.contains('scroll-up-sticky') && !selectHeader.classList.contains('sticky-top') && !selectHeader.classList.contains('fixed-top')) return;
-    window.scrollY > 100 ? selectBody.classList.add('scrolled') : selectBody.classList.remove('scrolled');
-  }
-
-  document.addEventListener('scroll', toggleScrolled);
-  toggleScrolled();
+  // If the shared thumbnails fail to load, fall back to each original portrait.
+  document.addEventListener('error', (event) => {
+    if (event.target.matches?.('.team-member img[srcset]')) {
+      event.target.removeAttribute('srcset');
+    }
+  }, true);
 
   /**
    * Mobile nav toggle
@@ -61,13 +55,7 @@
   /**
    * Scroll top button
    */
-  let scrollTop = document.querySelector('.scroll-top');
-
-  function toggleScrollTop() {
-    if (scrollTop) {
-      window.scrollY > 100 ? scrollTop.classList.add('active') : scrollTop.classList.remove('active');
-    }
-  }
+  const scrollTop = document.querySelector('.scroll-top');
   scrollTop.addEventListener('click', (e) => {
     e.preventDefault();
     window.scrollTo({
@@ -75,9 +63,6 @@
       behavior: 'smooth'
     });
   });
-
-  toggleScrollTop();
-  document.addEventListener('scroll', toggleScrollTop);
 
   // Include full titles and journal names when searching the archive.
   const search = document.querySelector('.news-search');
@@ -112,26 +97,25 @@
     });
   });
 
-  /**
-   * Navmenu Scrollspy
-   */
-  let navmenulinks = document.querySelectorAll('.navmenu a');
+  const links = Array.from(document.querySelectorAll('.navmenu a[href^="#"]'));
+  const sections = links.map(link => document.querySelector(link.hash));
+  let current = links.findIndex(link => link.classList.contains('active'));
 
-  function navmenuScrollspy() {
-    navmenulinks.forEach(navmenulink => {
-      if (!navmenulink.hash) return;
-      let section = document.querySelector(navmenulink.hash);
-      if (!section) return;
-      let position = window.scrollY + 200;
-      if (position >= section.offsetTop && position <= (section.offsetTop + section.offsetHeight)) {
-        document.querySelectorAll('.navmenu a.active').forEach(link => link.classList.remove('active'));
-        navmenulink.classList.add('active');
-      } else {
-        navmenulink.classList.remove('active');
-      }
-    })
+  function updateScrollState() {
+    const y = window.scrollY;
+    const active = sections.findIndex(section =>
+      section && y + 200 >= section.offsetTop && y + 200 < section.offsetTop + section.offsetHeight
+    );
+    document.body.classList.toggle('scrolled', y > 100);
+    scrollTop.classList.toggle('active', y > 100);
+    if (active !== current) {
+      links[current]?.classList.remove('active');
+      links[active]?.classList.add('active');
+      current = active;
+    }
   }
-  navmenuScrollspy();
-  document.addEventListener('scroll', navmenuScrollspy);
+
+  document.addEventListener('scroll', updateScrollState, { passive: true });
+  updateScrollState();
 
 })();

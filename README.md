@@ -92,7 +92,7 @@ Contact 中目前仍有 `TBD` 联系方式占位文字，取得确认的信息�
 ```
 
 1. 将照片放入 `assets/img/team/`，使用清楚的英文文件名，例如 `givenname-surname-uniform.webp`。
-2. 修改 `img` 的 `src` 路径和 `alt` 姓名，以及 `h3`、`member-role`、`member-affiliation`。**换照片时请同时更新或移除旧的 `srcset`**。现有卡片在 `srcset` 内嵌约 220 像素宽的 WebP 缩略图，浏览器会优先使用它。也可直接采用上方示例，使用单独的图片文件。
+2. 修改 `img` 的 `src` 路径和 `alt` 姓名，以及 `h3`、`member-role`、`member-affiliation`。现有 `srcset` 优先读取 `assets/img/team/portraits.svg` 中对应成员的 220 × 220 WebP 缩略图，加载失败时使用 `src` 原图。**单独换照片时请移除该成员的旧 `srcset`**，将 `src` 指向新照片，保留 `loading="lazy"`。
 3. 需要换行时使用 `<br>`，不要破坏已有 HTML 标签。
 4. 卡片在 HTML 中的先后顺序就是显示顺序。桌面宽屏每行三位，较窄屏幕会自动调整；要放在第一行第三位，就将完整卡片放在第三个位置。
 5. `data-aos-delay` 仅控制动画延迟，不控制成员排序。新增卡片时可参照相邻值设置。
@@ -111,6 +111,10 @@ Contact 中目前仍有 `TBD` 联系方式占位文字，取得确认的信息�
 3. 如果 News 也引用了这篇论文，请同步核对链接。列表下方的 Browse all publications 链接通向完整论文页。
 
 ### 调整外观
+
+首页背景由 `#hero` 内的 `<picture>` 按屏宽选择 1200、1440 或 1800 像素宽的 AVIF。更换时同步更新三个 `source` 和 `img` 中的 WebP 备用图。
+
+`assets/vendor/home.min.css` 只包含本站使用的 Bootstrap 样式、9 个图标和 AOS 动画。新增组件或图标若缺少样式，可将页面中的该样式表链接换回 `assets/vendor/bootstrap/css/bootstrap.min.css`、`assets/vendor/bootstrap-icons/bootstrap-icons.css` 和 `assets/vendor/aos/aos.css` 三个原文件。
 
 修改 `assets/css/main.css` 中对应栏目样式。例如 People 的样式可搜索 `Team Section` 或 `.team .team-member`。全站颜色位于文件开头的 CSS 变量中。修改后需同时检查桌面和手机宽度，避免只对某一张卡片临时调整导致其他成员显示不一致。
 
@@ -197,7 +201,7 @@ python -m http.server 8000 --bind 127.0.0.1
 | 本地改了，线上没变化 | 是否已推送；改动是否进入 `main`；Pages 部署是否完成 |
 | GitHub 已更新，本地还是旧内容 | 本地切换到 `main` 后同步；先处理未提交改动 |
 | 图片或 PDF 在线上打不开 | 文件是否提交；路径及大小写是否完全一致 |
-| 修改了照片，但仍显示旧图 | 检查是否仍有旧的内嵌 `srcset`，等待部署并强制刷新；必要时更换文件名，同时更新 `src` |
+| 修改了照片，但仍显示旧图 | 检查是否仍有旧的 `srcset`，等待部署并强制刷新。必要时更换文件名并同步更新 `src` |
 | 成员排序不对 | 检查完整卡片在 HTML 中的先后顺序，而非动画延迟 |
 | 动态搜索不到某条内容 | 检查短标题、年份和对应链接的 `title` 描述 |
 | 域名打不开 | 先检查 Pages 部署与域名验证状态，再由域名管理员检查 DNS |
