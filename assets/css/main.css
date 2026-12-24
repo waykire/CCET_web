@@ -1823,12 +1823,8 @@ section,
 
 @media (max-width: 575px) {
   .header .logo img {
-    max-height: min(42px, 11vw);
-    margin-right: 8px;
-  }
-
-  .header .logo img:nth-child(3) {
-    display: none;
+    max-height: min(42px, 10.5vw);
+    margin-right: min(8px, 2vw);
   }
 
   .hero {
