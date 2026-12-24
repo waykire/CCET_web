@@ -1632,10 +1632,6 @@ section,
   --panel-width: 936px;
 }
 
-.contact {
-  --surface-color: #eaf1f6;
-}
-
 .contact .contact-affiliation img {
   display: block;
   width: 100%;
@@ -1759,10 +1755,6 @@ section,
 /*--------------------------------------------------------------
 # Hiring Section
 --------------------------------------------------------------*/
-.hiring {
-  --surface-color: #e9f5ef;
-}
-
 .hiring .hiring-panel {
   /* Match the outer edges of the padded Contact columns. */
   width: calc(min(100%, var(--panel-width)) - var(--bs-gutter-x, 1.5rem));
