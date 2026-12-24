@@ -25,25 +25,20 @@
   /**
    * Mobile nav toggle
    */
-  const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
+  const nav = document.getElementById('navmenu');
+  const mobileNavToggleBtn = nav.querySelector('.mobile-nav-toggle');
 
-  function mobileNavToogle() {
-    document.querySelector('body').classList.toggle('mobile-nav-active');
+  function toggleMobileNav() {
+    document.body.classList.toggle('mobile-nav-active');
     mobileNavToggleBtn.classList.toggle('bi-list');
     mobileNavToggleBtn.classList.toggle('bi-x');
   }
-  mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
 
-  /**
-   * Hide mobile nav on same-page/hash links
-   */
-  document.querySelectorAll('#navmenu a').forEach(navmenu => {
-    navmenu.addEventListener('click', () => {
-      if (document.querySelector('.mobile-nav-active')) {
-        mobileNavToogle();
-      }
-    });
-
+  mobileNavToggleBtn.addEventListener('click', toggleMobileNav);
+  nav.addEventListener('click', (event) => {
+    if (document.body.classList.contains('mobile-nav-active') && event.target.closest('a')) {
+      toggleMobileNav();
+    }
   });
 
   /**
@@ -87,40 +82,68 @@
   }
 
   const filters = document.querySelector('.publication-filters');
-  const topics = filters.querySelectorAll('button');
+  let selected = filters.querySelector('[aria-pressed="true"]');
   const papers = document.querySelectorAll('.publications li');
   const empty = document.querySelector('.publications [role="status"]');
   const pending = document.querySelector('.publication-pending');
 
-  function filterPapers() {
-    const filter = filters.querySelector('[aria-pressed="true"]').dataset.filter;
-    papers.forEach(paper => {
-      paper.hidden = !paper.matches(filter);
-    });
-    if (pending) pending.hidden = !pending.querySelector('li:not([hidden])');
-    if (empty) empty.hidden = !!document.querySelector('.publications li:not([hidden])');
-    window.AOS?.refresh();
-  }
-
   filters.hidden = false;
-  topics.forEach(topic => {
-    topic.addEventListener('click', () => {
-      topics.forEach(button => button.setAttribute('aria-pressed', button === topic));
-      filterPapers();
-    });
+  filters.addEventListener('click', (event) => {
+    const topic = event.target.closest('button[data-filter]');
+    if (!topic || topic === selected) return;
+
+    selected.setAttribute('aria-pressed', 'false');
+    topic.setAttribute('aria-pressed', 'true');
+    selected = topic;
+    const filter = topic.dataset.filter;
+    papers.forEach(paper => paper.toggleAttribute('hidden', !paper.matches(filter)));
+    if (pending) pending.hidden = !pending.querySelector('li:not([hidden])');
+    if (empty) empty.hidden = Boolean(document.querySelector('.publications li:not([hidden])'));
   });
 
-  const links = Array.from(document.querySelectorAll('.navmenu a[href^="#"]'));
+  const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
   const sections = links.map(link => document.querySelector(link.hash));
   let current = links.findIndex(link => link.classList.contains('active'));
+  let scrolled = false;
+  let bounds = [];
+
+  // Keep the existing AOS transitions, revealing each static element once.
+  const reveals = Array.from(document.querySelectorAll('[data-aos]'), element => {
+    element.classList.add('aos-init');
+    return { element };
+  });
+
+  function measureLayout() {
+    bounds = sections.map(section => {
+      const top = section.offsetTop;
+      return { top, bottom: top + section.offsetHeight };
+    });
+
+    // Measure before transforms, including nested fade-up elements.
+    const offset = 120 - window.innerHeight;
+    for (const item of reveals) {
+      item.start = offset;
+      for (let node = item.element; node; node = node.offsetParent) {
+        item.start += node.offsetTop;
+      }
+    }
+    reveals.sort((a, b) => b.start - a.start);
+    updateScrollState();
+  }
 
   function updateScrollState() {
     const y = window.scrollY;
-    const active = sections.findIndex(section =>
-      section && y + 200 >= section.offsetTop && y + 200 < section.offsetTop + section.offsetHeight
-    );
-    document.body.classList.toggle('scrolled', y > 100);
-    scrollTop.classList.toggle('active', y > 100);
+    if (scrolled !== (y > 100)) {
+      scrolled = y > 100;
+      document.body.classList.toggle('scrolled', scrolled);
+      scrollTop.classList.toggle('active', scrolled);
+    }
+    while (reveals.length && y >= reveals[reveals.length - 1].start) {
+      reveals.pop().element.classList.add('aos-animate');
+    }
+    if (!bounds.length) return;
+    const position = y + 200;
+    const active = bounds.findIndex(({ top, bottom }) => position >= top && position < bottom);
     if (active !== current) {
       links[current]?.classList.remove('active');
       links[active]?.classList.add('active');
@@ -129,6 +152,18 @@
   }
 
   document.addEventListener('scroll', updateScrollState, { passive: true });
-  updateScrollState();
+  if (sections.length) {
+    window.addEventListener('resize', measureLayout);
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(measureLayout);
+      sections.forEach(section => observer.observe(section));
+    } else {
+      filters.addEventListener('click', measureLayout);
+      window.addEventListener('load', measureLayout);
+    }
+    measureLayout();
+  } else {
+    updateScrollState();
+  }
 
 })();

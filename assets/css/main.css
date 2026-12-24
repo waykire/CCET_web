@@ -14,7 +14,7 @@
 :root {
   --default-font: system-ui, -apple-system, "Segoe UI", "Noto Sans", "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
   --heading-font: system-ui, -apple-system, "Segoe UI", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
-  --nav-font: system-ui, -apple-system, "Segoe UI", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --nav-font: var(--heading-font);
 }
 
 /* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
@@ -23,6 +23,7 @@
   --default-color: #666666; /* Default color used for the majority of the text content across the entire website */
   --heading-color: #333333; /* Color for headings, subheadings and title throughout the website */
   --accent-color: #2e8f72; /* Centre identity green used in the supplied logo files */
+  --accent-dark: color-mix(in srgb, var(--accent-color), black 20%);
   --surface-color: #ffffff; /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
   --contrast-color: #ffffff; /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
 }
@@ -305,13 +306,8 @@ h6 {
 }
 
 .scrolled .header {
-  box-shadow: 0px 0 18px rgba(0, 0, 0, 0.1);
-}
-
-/* Global Header on Scroll
-------------------------------*/
-.scrolled .header {
   --background-color: #2D8D71;
+  box-shadow: 0px 0 18px rgba(0, 0, 0, 0.1);
 }
 
 /*--------------------------------------------------------------
@@ -970,7 +966,9 @@ section,
 --------------------------------------------------------------*/
 .news,
 .publications {
-  padding: 30px calc(var(--bs-gutter-x, 1.5rem) * .5);
+  padding: 30px calc(var(--bs-gutter-x, 1.5rem) * .5) 44px;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .index-page .publication-filters {
@@ -999,7 +997,7 @@ section,
   }
 
   .publication-grid li {
-    width: calc((100% - 4 * 16px) / 5);
+    width: calc((100% - 4 * var(--card-gap)) / 5);
   }
 }
 
@@ -1010,7 +1008,7 @@ section,
   }
 
   .publication-grid li {
-    width: min(160px, calc(50% - 8px));
+    width: min(160px, calc((100% - var(--card-gap)) / 2));
   }
 }
 
@@ -1071,7 +1069,7 @@ section,
 
 .news a:is(:hover, :focus-visible),
 .publications a:is(:hover, :focus-visible) {
-  color: color-mix(in srgb, var(--accent-color), black 20%);
+  color: var(--accent-dark);
   text-decoration: underline;
 }
 
@@ -1140,13 +1138,6 @@ section,
 /*--------------------------------------------------------------
 # Publications Section
 --------------------------------------------------------------*/
-.news,
-.publications {
-  padding-bottom: 44px;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
 .publications-page .header {
   --background-color: #2D8D71;
 }
@@ -1173,7 +1164,7 @@ section,
 
 .publication-filters button:hover,
 .publication-filters button[aria-pressed="true"] {
-  color: color-mix(in srgb, var(--accent-color), black 20%);
+  color: var(--accent-dark);
   border-color: var(--accent-color);
 }
 
@@ -1196,7 +1187,7 @@ section,
 
 .news a,
 .publications a {
-  color: color-mix(in srgb, var(--accent-color), black 20%);
+  color: var(--accent-dark);
   font-weight: 650;
 }
 
@@ -1213,7 +1204,7 @@ section,
 
 .publication-status {
   display: block;
-  color: color-mix(in srgb, var(--accent-color), black 20%);
+  color: var(--accent-dark);
   font-weight: 600;
 }
 
@@ -1231,7 +1222,7 @@ section,
 
 .news li time {
   margin-right: 12px;
-  color: color-mix(in srgb, var(--accent-color), black 20%);
+  color: var(--accent-dark);
 }
 
 @media (max-width: 767px) {
@@ -1281,7 +1272,7 @@ section,
 }
 
 .journal a {
-  color: color-mix(in srgb, var(--accent-color), black 20%);
+  color: var(--accent-dark);
   font-weight: 650;
 }
 
@@ -1636,6 +1627,10 @@ section,
   margin-top: 40px;
 }
 
+.contact {
+  --background-color: #eaf1f6;
+}
+
 .contact .contact-affiliation img {
   display: block;
   width: 100%;
@@ -1644,6 +1639,8 @@ section,
 
 .contact .contact-address {
   margin: 16px 0 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--accent-color);
 }
 
 .contact .contact-grid {
@@ -1757,6 +1754,10 @@ section,
 /*--------------------------------------------------------------
 # Hiring Section
 --------------------------------------------------------------*/
+.hiring {
+  --background-color: #e9f5ef;
+}
+
 .hiring .hiring-panel {
   max-width: 1080px;
   margin: 0 auto;

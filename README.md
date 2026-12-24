@@ -114,6 +114,8 @@ CCET_web/
 
 `assets/vendor/home.min.css` 只包含本站使用的 Bootstrap 样式、9 个图标和 AOS 动画。新增组件或图标若缺少样式，可将页面中的该样式表链接换回 `assets/vendor/bootstrap/css/bootstrap.min.css`、`assets/vendor/bootstrap-icons/bootstrap-icons.css` 和 `assets/vendor/aos/aos.css` 三个原文件。
 
+首页的淡入动画沿用 AOS 的 CSS 类，由 `assets/js/main.js` 在滚动时触发，无需另行引入 `aos.js`。每个元素只播放一次。改动共用样式或脚本后，请同步更新 `index.html` 和 `publications.html` 中对应文件的 `?v=` 版本号，避免浏览器沿用缓存。
+
 修改 `assets/css/main.css` 中对应栏目样式。例如 People 的样式可搜索 `Team Section` 或 `.team .team-member`。全站颜色位于文件开头的 CSS 变量中。修改后需同时检查桌面和手机宽度，避免只对某一张卡片临时调整导致其他成员显示不一致。
 
 ## 4. 如何修改和提交

@@ -16,17 +16,17 @@
   <link href="assets/vendor/home.min.css" rel="stylesheet">
 
   <style>
-    /* Keep content visible while the optional animation script loads. */
+    /* Keep content visible if JavaScript is slow or unavailable. */
     [data-aos]:not(.aos-init) { opacity: 1 !important; transform: none !important; pointer-events: auto !important; }
   </style>
 
   <!-- Main CSS File -->
-  <link href="assets/css/main.css?v=logos-15" rel="stylesheet">
-  <script src="assets/js/main.js?v=home-13" defer></script>
+  <link href="assets/css/main.css?v=site-16" rel="stylesheet">
+  <script src="assets/js/main.js?v=site-16" defer></script>
 
 </head>
 
-<body class="index-page">
+<body class="index-page" data-aos-duration="600" data-aos-easing="ease-in-out">
 
   <header id="header" class="header d-flex align-items-center fixed-top">
     <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
@@ -453,8 +453,6 @@
       <path d="M10 17V3M4 9l6-6 6 6"/>
     </svg>
   </a>
-
-  <script async src="assets/vendor/aos/aos.js" onload="AOS.init({ duration: 600, easing: 'ease-in-out', once: true })"></script>
 
 </body>
 
