@@ -9,9 +9,10 @@
 (function() {
   "use strict";
 
-  // Preserve previously shared People links.
-  if (location.hash === '#team' && document.getElementById('people')) {
-    location.replace('#people');
+  // Keep older bookmarks working after section renames.
+  const oldSections = { '#hero': '#home', '#services': '#news', '#team': '#people' };
+  if (document.body.classList.contains('index-page') && oldSections[location.hash]) {
+    location.replace(oldSections[location.hash]);
   }
 
   // If the shared thumbnails fail to load, fall back to each original portrait.

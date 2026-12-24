@@ -9,8 +9,8 @@
   <meta name="keywords" content="climate change, energy transition, energy geography, climate resilience, Nanjing Normal University">
 
   <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="assets/img/favicon.png?v=ccet-1" rel="icon" type="image/png" sizes="32x32">
+  <link href="assets/img/apple-touch-icon.png?v=ccet-1" rel="apple-touch-icon" sizes="180x180">
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/home.min.css" rel="stylesheet">
@@ -21,8 +21,8 @@
   </style>
 
   <!-- Main CSS File -->
-  <link href="assets/css/main.css?v=nav-12" rel="stylesheet">
-  <script src="assets/js/main.js?v=nav-12" defer></script>
+  <link href="assets/css/main.css?v=home-13" rel="stylesheet">
+  <script src="assets/js/main.js?v=home-13" defer></script>
 
 </head>
 
@@ -40,9 +40,9 @@
 
       <nav id="navmenu" class="navmenu">
         <ul>
-          <li><a href="#hero" class="active">Home</a></li>
+          <li><a href="#home" class="active">Home</a></li>
           <li><a href="#about">About</a></li>
-          <li><a href="#services">News</a></li>
+          <li><a href="#news">News</a></li>
           <li><a href="#publications">Publications</a></li>
           <li><a href="#journal">Journal</a></li>
           <li><a href="#people">People</a></li>
@@ -61,7 +61,7 @@
   <main class="main">
 
     <!-- Hero Section -->
-    <section id="hero" class="hero section dark-background">
+    <section id="home" class="hero section dark-background">
 
       <picture>
         <source type="image/avif" media="(max-width: 767px)" srcset="assets/img/hero-1200.avif">
@@ -111,16 +111,16 @@
     </section><!-- /About Section -->
 
     <!-- News Section -->
-    <section id="services" class="news section container" aria-labelledby="news-heading">
+    <section id="news" class="news section container" aria-labelledby="news-heading">
       <div class="section-title pb-0">
         <h2 id="news-heading">News</h2>
       </div>
       <ul id="news-list">
         <li>
-          <a href="#hiring">Join CCETRC</a>
-          <p>Explore open positions for students, postdoctoral researchers, research fellows and faculty.</p>
+          <a href="assets/news/seminar-20261223-ZR.pdf" target="_blank" rel="noopener noreferrer">Exploring the Frontiers of Urban Spatial Intelligence</a>
         </li>
       </ul>
+      <p class="news-note">Stay tuned for more news.</p>
     </section>
 
     <!-- Publications Section -->
@@ -388,12 +388,8 @@
         <div class="row gy-4 align-items-stretch contact-grid">
           <div class="col-lg-7" data-aos="fade-up" data-aos-delay="200">
             <div class="contact-affiliation h-100">
-              <i class="bi bi-building" aria-hidden="true"></i>
-              <div>
-                <h3>Institutional context</h3>
-                <p>Proposed under the State Key Laboratory of Climate System Prediction and Risk Management (Nanjing Normal University)</p>
-                <p class="contact-address"><strong>Address:</strong> B202, Chuangxingang Building, Nanjing Normal University, Wenyuan Road #1, Qixia District, Nanjing 210023, Jiangsu, China.</p>
-              </div>
+              <img src="assets/img/chuangxingang.jpg" alt="Chuangxingang Building at Nanjing Normal University" width="1080" height="608" loading="lazy" decoding="async">
+              <p class="contact-address"><strong>Address:</strong> B202, Chuangxingang Building, Nanjing Normal University, Wenyuan Road #1, Qixia District, Nanjing 210023, Jiangsu, China.</p>
             </div>
           </div>
           <div class="col-lg-5" data-aos="fade-up" data-aos-delay="300">
@@ -435,7 +431,7 @@
       <p>State Key Laboratory of Climate System Prediction and Risk Management</p>
       <div class="footer-links">
         <a href="#about">About</a>
-        <a href="#services">News</a>
+        <a href="#news">News</a>
         <a href="#publications">Publications</a>
         <a href="#journal">Journal</a>
         <a href="#people">People</a>
@@ -451,7 +447,7 @@
   </footer>
 
   <!-- Scroll Top -->
-  <a href="#hero" id="scroll-top" class="scroll-top" aria-label="Back to top">
+  <a href="#home" id="scroll-top" class="scroll-top" aria-label="Back to top">
     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M10 17V3M4 9l6-6 6 6"/>
     </svg>

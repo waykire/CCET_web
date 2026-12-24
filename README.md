@@ -35,6 +35,7 @@ CCET_web/
 ├── assets/
 │   ├── css/main.css          页面布局、颜色、字体和响应式样式
 │   ├── js/main.js            导航、论文筛选等交互
+│   ├── news/                 新闻和讲座 PDF
 │   ├── img/
 │   │   ├── team/             成员照片
 │   │   ├── news.svg          精选论文共用的方形封面插图
@@ -53,21 +54,21 @@ CCET_web/
 | 网站栏目 | 搜索标记 | 常见修改 |
 | --- | --- | --- |
 | 右上角 GeoInt | `geoint-link` | 期刊主页链接 |
-| 首页 Home | `id="hero"` | 首页标题、介绍、背景图引用 |
+| 首页 Home | `id="home"` | 首页标题、介绍、背景图引用 |
 | 简介 About | `id="about"` | Vision 和 Mission |
-| 动态 News | `id="news-list"` | 获奖、招聘、征稿等消息的标题、链接和简短说明 |
+| 动态 News | `id="news"` | 获奖、招聘、征稿等消息的标题、链接和简短说明 |
 | 论文 Publications | `id="publications"` | 论文分类、题名、作者、期刊、年份和链接 |
 | 期刊 Journal | `id="journal"` | 封面文件为 `assets/img/geoint-cover.jpg`。更换时更新图片尺寸和 `alt` 中的卷期。改网址时同步更新封面、期刊名和右上角 GeoInt 三处链接 |
 | 成员 People | `id="people"` | 姓名、职称、单位、照片、排列顺序 |
 | 招聘 Hiring | `id="hiring"` | 招聘要求、岗位及人数 |
-| 联系 Contact | `id="contact"` | 地址、社交账号。微信名片原图为 `assets/img/wechat-ccet.jpg`，换文件名时同步更新 `is-wechat` 链接 |
+| 联系 Contact | `id="contact"` | 地址和创新港图片 `assets/img/chuangxingang.jpg`、社交账号。微信名片原图为 `assets/img/wechat-ccet.jpg`，换文件名时同步更新 `is-wechat` 链接 |
 | 页脚 | `id="footer"` | 单位名称、版权信息、底部链接 |
 
 两页的导航和页脚中的 Publications 都指向首页 `#publications`。通过栏目标题下方的 Browse all publications 进入完整论文页。成员区链接使用 `index.html#people`。
 
 ### 更新 News
 
-在 `index.html` 的 `id="news-list"` 下复制一整个 `<li>`，把最新消息放在前面。用 `<a>` 填写标题和链接，用 `<p>` 写一句说明，可加日期。招聘消息链接到 `#hiring`。News 使用纯文字列表，论文放在 Publications。
+在 `index.html` 的 `id="news-list"` 下复制一整个 `<li>`，把最新消息放在前面。若点击标题打开 PDF，请将文件放入 `assets/news/`，用相对路径更新 `href`。列表下方的居中提示语在 `news-note` 中修改。
 
 ### 修改或新增成员
 
@@ -109,7 +110,7 @@ CCET_web/
 
 ### 调整外观
 
-首页背景由 `#hero` 内的 `<picture>` 按屏宽选择 1200、1440 或 1800 像素宽的 AVIF。更换时同步更新三个 `source` 和 `img` 中的 WebP 备用图。
+首页背景由 `#home` 内的 `<picture>` 按屏宽选择 1200、1440 或 1800 像素宽的 AVIF。更换时同步更新三个 `source` 和 `img` 中的 WebP 备用图。
 
 `assets/vendor/home.min.css` 只包含本站使用的 Bootstrap 样式、9 个图标和 AOS 动画。新增组件或图标若缺少样式，可将页面中的该样式表链接换回 `assets/vendor/bootstrap/css/bootstrap.min.css`、`assets/vendor/bootstrap-icons/bootstrap-icons.css` 和 `assets/vendor/aos/aos.css` 三个原文件。
 

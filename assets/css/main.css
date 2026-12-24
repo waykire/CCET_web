@@ -1229,6 +1229,11 @@ section,
   margin: 3px 0 0;
 }
 
+.news .news-note {
+  margin-top: 24px;
+  text-align: center;
+}
+
 .publication-more {
   display: block;
   width: fit-content;
@@ -1620,36 +1625,19 @@ section,
 }
 
 .contact .contact-affiliation {
-  max-width: none;
-  margin: 0;
-  padding: 28px;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 20px;
-  align-content: center;
-  align-items: start;
-  border-left: 3px solid var(--accent-color);
   background: #f6f9f7;
 }
 
-.contact .contact-affiliation > i {
-  color: var(--accent-color);
-  font-size: 30px;
-  line-height: 1;
+.contact .contact-affiliation img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.contact .contact-affiliation h3 {
-  margin: 0 0 8px;
-  font-size: 19px;
-}
-
-.contact .contact-affiliation p {
+.contact .contact-address {
   margin: 0;
-}
-
-.contact .contact-affiliation .contact-address {
-  margin-top: 8px;
-  color: color-mix(in srgb, var(--default-color), transparent 20%);
+  padding: 18px 22px;
+  border-left: 3px solid var(--accent-color);
 }
 
 .contact .contact-grid {
@@ -1844,10 +1832,6 @@ section,
   .hero h1 {
     font-size: 32px;
     line-height: 1.3;
-  }
-
-  .contact .contact-affiliation {
-    padding: 22px;
   }
 
   .contact .contact-channels,
