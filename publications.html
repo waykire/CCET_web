@@ -16,8 +16,8 @@
   <link href="assets/vendor/home.min.css" rel="stylesheet">
 
   <!-- Main CSS File -->
-  <link href="assets/css/main.css?v=fast-8" rel="stylesheet">
-  <script src="assets/js/main.js?v=fast-8" defer></script>
+  <link href="assets/css/main.css?v=nav-12" rel="stylesheet">
+  <script src="assets/js/main.js?v=nav-12" defer></script>
 
 </head>
 
@@ -38,9 +38,9 @@
           <li><a href="index.html#hero">Home</a></li>
           <li><a href="index.html#about">About</a></li>
           <li><a href="index.html#services">News</a></li>
-          <li><a href="publications.html" class="active" aria-current="page">Publications</a></li>
+          <li><a href="index.html#publications" class="active">Publications</a></li>
           <li><a href="index.html#journal">Journal</a></li>
-          <li><a href="index.html#team">People</a></li>
+          <li><a href="index.html#people">People</a></li>
           <li><a href="index.html#hiring">Hiring</a></li>
           <li><a href="index.html#contact">Contact</a></li>
         </ul>
@@ -63,12 +63,6 @@
         <button type="button" data-filter=".filter-energy-transition" aria-pressed="false">Energy Transition</button>
         <button type="button" data-filter=".filter-climate-change" aria-pressed="false">Climate Change</button>
         <button type="button" data-filter=".filter-risk-management" aria-pressed="false">Risk Management</button>
-        <select aria-label="Filter by team member">
-          <option value="">All members</option>
-          <option value="rui-zhu">Rui Zhu</option>
-          <option value="shanchuan-guo">Shanchuan Guo</option>
-          <option value="dongliang-dang">Dongliang Dang</option>
-        </select>
       </div>
       <p role="status" hidden>No publications match these filters.</p>
       <ul>
@@ -166,14 +160,14 @@
 
     <footer id="footer" class="footer dark-background">
     <div class="container">
+      <h3 class="sitename">Climate Change and Energy Transition Research Centre</h3>
       <p>State Key Laboratory of Climate System Prediction and Risk Management</p>
-      <h3 class="sitename">CCET Research Centre</h3>
       <div class="footer-links">
         <a href="index.html#about">About</a>
         <a href="index.html#services">News</a>
-        <a href="publications.html">Publications</a>
+        <a href="index.html#publications">Publications</a>
         <a href="index.html#journal">Journal</a>
-        <a href="index.html#team">People</a>
+        <a href="index.html#people">People</a>
         <a href="index.html#hiring">Hiring</a>
         <a href="index.html#contact">Contact</a>
       </div>
@@ -186,7 +180,11 @@
   </footer>
 
   <!-- Scroll Top -->
-  <a href="#top" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Back to top"><i class="bi bi-arrow-up-short"></i></a>
+  <a href="#top" id="scroll-top" class="scroll-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 17V3M4 9l6-6 6 6"/>
+    </svg>
+  </a>
 
 </body>
 

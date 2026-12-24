@@ -29,7 +29,7 @@ GitHub 仓库保存文件及修改历史，GitHub Pages 提供网站访问服务
 CCET_web/
 ├── README.md                 本维护说明
 ├── index.html                首页各栏目与精选论文
-├── publications.html         团队论文页，含按主题和成员筛选的完整列表
+├── publications.html         团队论文页，含按主题筛选的完整列表
 ├── CNAME                     自定义域名：nnu-ccet.cn
 ├── .nojekyll                 告诉 GitHub Pages 跳过 Jekyll 处理
 ├── assets/
@@ -58,12 +58,12 @@ CCET_web/
 | 动态 News | `id="news-list"` | 获奖、招聘、征稿等消息的标题、链接和简短说明 |
 | 论文 Publications | `id="publications"` | 论文分类、题名、作者、期刊、年份和链接 |
 | 期刊 Journal | `id="journal"` | 封面文件为 `assets/img/geoint-cover.jpg`。更换时更新图片尺寸和 `alt` 中的卷期。改网址时同步更新封面、期刊名和右上角 GeoInt 三处链接 |
-| 成员 People | `id="team"` | 姓名、职称、单位、照片、排列顺序 |
+| 成员 People | `id="people"` | 姓名、职称、单位、照片、排列顺序 |
 | 招聘 Hiring | `id="hiring"` | 招聘要求、岗位及人数 |
-| 联系 Contact | `id="contact"` | 地址、邮箱、电话、社交账号。微信名片原图为 `assets/img/wechat-ccet.jpg`，换文件名时同步更新 `is-wechat` 链接 |
+| 联系 Contact | `id="contact"` | 地址、社交账号。微信名片原图为 `assets/img/wechat-ccet.jpg`，换文件名时同步更新 `is-wechat` 链接 |
 | 页脚 | `id="footer"` | 单位名称、版权信息、底部链接 |
 
-Contact 中目前仍有 `TBD` 联系方式占位文字，取得确认的信息后再更新。
+两页的导航和页脚中的 Publications 都指向首页 `#publications`。通过栏目标题下方的 Browse all publications 进入完整论文页。成员区链接使用 `index.html#people`。
 
 ### 更新 News
 
@@ -102,7 +102,7 @@ Contact 中目前仍有 `TBD` 联系方式占位文字，取得确认的信息�
 
 1. 在 `publications.html` 的 `id="publications"` 下，第一个 `<ul>` 收录 2026 年及以后正式发表的论文，按卷期年份从新到旧排列。复制一整个 `<li>`，更新完整题名、署名顺序、期刊和年份。无需配图。
    在 `<li class="...">` 中按主题填写 `filter-energy-transition`（能源转型）、`filter-climate-change`（气候变化）或 `filter-risk-management`（风险管理）。多个主题用空格分隔。All 自动显示全部论文。
-2. `data-members` 填写团队成员标识，例如 `rui-zhu`。多人合著时以空格分隔标识，同一篇只录入一次。为首次收录的成员在上方 `<select>` 中添加对应的 `<option>`，确保 `value` 与标识一致。
+2. `data-members` 填写团队成员标识，例如 `rui-zhu`。多人合著时以空格分隔标识，同一篇只录入一次。
 3. 标题链接 `href` 使用 DOI、期刊页面或 `rui-zhu/pdf/` 中的文件路径。已接收论文和预印本放在 `.publication-pending` 里，标明 Accepted 或 Preprint。正式发表后移至上面的列表，核对最终题名、作者、年份和 DOI，避免重复。
 4. 首页 `index.html` 中的 `publication-grid` 只展示最新 10 篇已发表论文。按正式卷期年月倒序排列，全年连续出版的期刊按上线年月，同月按上线时间倒序。新增时按顺序插入卡片，把超出 10 篇的旧卡片从首页移出，保留在 `publications.html`。
 5. 复制现有卡片后，核对主题分类、论文链接、`title` 中的完整题名和期刊、短标题及配图。用 `<time datetime="2026-11">2026</time>` 记录年月并显示年份。配图可复用 `assets/img/news.svg` 中的插图或使用单独的正方形图片。

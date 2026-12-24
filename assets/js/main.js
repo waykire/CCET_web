@@ -9,6 +9,11 @@
 (function() {
   "use strict";
 
+  // Preserve previously shared People links.
+  if (location.hash === '#team' && document.getElementById('people')) {
+    location.replace('#people');
+  }
+
   // If the shared thumbnails fail to load, fall back to each original portrait.
   document.addEventListener('error', (event) => {
     if (event.target.matches?.('.team-member img[srcset]')) {
@@ -83,15 +88,13 @@
   const filters = document.querySelector('.publication-filters');
   const topics = filters.querySelectorAll('button');
   const papers = document.querySelectorAll('.publications li');
-  const member = filters.querySelector('select');
   const empty = document.querySelector('.publications [role="status"]');
   const pending = document.querySelector('.publication-pending');
 
   function filterPapers() {
     const filter = filters.querySelector('[aria-pressed="true"]').dataset.filter;
     papers.forEach(paper => {
-      paper.hidden = !paper.matches(filter) ||
-        (member && member.value && !paper.dataset.members.split(' ').includes(member.value));
+      paper.hidden = !paper.matches(filter);
     });
     if (pending) pending.hidden = !pending.querySelector('li:not([hidden])');
     if (empty) empty.hidden = !!document.querySelector('.publications li:not([hidden])');
@@ -105,8 +108,6 @@
       filterPapers();
     });
   });
-  member?.addEventListener('change', filterPapers);
-  if (member) filterPapers();
 
   const links = Array.from(document.querySelectorAll('.navmenu a[href^="#"]'));
   const sections = links.map(link => document.querySelector(link.hash));

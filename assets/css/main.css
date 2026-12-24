@@ -589,17 +589,19 @@ h6 {
 }
 
 .footer h3 {
-  font-size: 36px;
+  font-size: clamp(23px, 3vw, 36px);
   font-weight: 700;
   position: relative;
   padding: 0;
-  margin: 0 0 15px 0;
+  margin: 0 0 8px;
+  text-wrap: balance;
 }
 
 .footer p {
   font-size: 16px;
   font-weight: 500;
-  margin: 0 0 8px;
+  margin: 0 0 20px;
+  text-wrap: balance;
 }
 
 .footer .social-links {
@@ -666,6 +668,9 @@ h6 {
 --------------------------------------------------------------*/
 .scroll-top {
   position: fixed;
+  display: grid;
+  place-items: center;
+  color: var(--contrast-color);
   visibility: hidden;
   opacity: 0;
   right: 15px;
@@ -676,12 +681,6 @@ h6 {
   height: 40px;
   border-radius: 4px;
   transition: all 0.4s;
-}
-
-.scroll-top i {
-  font-size: 24px;
-  color: var(--contrast-color);
-  line-height: 0;
 }
 
 .scroll-top:hover {
@@ -979,10 +978,11 @@ section,
 }
 
 .publication-grid {
+  --card-gap: 12px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 24px 16px;
+  gap: 24px var(--card-gap);
   list-style: none;
   padding: 0;
   margin: 30px 0 0;
@@ -990,10 +990,14 @@ section,
 }
 
 .publication-grid li {
-  width: calc((100% - 9 * 16px) / 10);
+  width: calc((100% - 9 * var(--card-gap)) / 10);
 }
 
 @media (max-width: 991px) {
+  .publication-grid {
+    --card-gap: 16px;
+  }
+
   .publication-grid li {
     width: calc((100% - 4 * 16px) / 5);
   }
@@ -1015,9 +1019,31 @@ section,
   flex-direction: column;
   height: 100%;
   color: var(--heading-color);
-  font-size: clamp(12px, 1vw, 14px);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.3;
+  letter-spacing: -.02em;
+  transition: color .2s;
+}
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .publications .publication-grid a {
+    font-size: 11.5px;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .publication-grid {
+    --card-gap: 8px;
+  }
+
+  .publications .publication-grid a {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: -.035em;
+    word-spacing: -1px;
+  }
 }
 
 .publication-grid img {
@@ -1125,18 +1151,8 @@ section,
   --background-color: #2D8D71;
 }
 
-.publications .section-title a {
-  color: inherit;
-  font-weight: inherit;
-}
-
-.publication-filters select {
-  margin-left: auto;
-  padding: 5px 10px;
-  border: 1px solid #d9e7e2;
-  border-radius: 5px;
-  background: white;
-  color: var(--heading-color);
+.publications .section-title .publication-more {
+  margin-top: 0;
 }
 
 .publication-filters {
@@ -1631,7 +1647,7 @@ section,
   margin: 0;
 }
 
-.contact .contact-affiliation .contact-tbd {
+.contact .contact-affiliation .contact-address {
   margin-top: 8px;
   color: color-mix(in srgb, var(--default-color), transparent 20%);
 }
