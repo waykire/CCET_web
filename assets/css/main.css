@@ -1229,6 +1229,18 @@ section,
   margin: 3px 0 0;
 }
 
+.news li time {
+  margin-right: 12px;
+  color: color-mix(in srgb, var(--accent-color), black 20%);
+}
+
+@media (max-width: 767px) {
+  .news li time {
+    display: block;
+    margin-bottom: 4px;
+  }
+}
+
 .news .news-note {
   margin-top: 24px;
   text-align: center;
@@ -1624,10 +1636,6 @@ section,
   margin-top: 40px;
 }
 
-.contact .contact-affiliation {
-  background: #f6f9f7;
-}
-
 .contact .contact-affiliation img {
   display: block;
   width: 100%;
@@ -1635,17 +1643,16 @@ section,
 }
 
 .contact .contact-address {
-  margin: 0;
-  padding: 18px 22px;
-  border-left: 3px solid var(--accent-color);
+  margin: 16px 0 0;
 }
 
 .contact .contact-grid {
-  max-width: 1080px;
+  max-width: 936px;
   margin-right: auto;
   margin-left: auto;
 }
 
+.contact .contact-affiliation,
 .contact .contact-channels {
   padding: 28px;
   background: var(--surface-color);
@@ -1834,6 +1841,7 @@ section,
     line-height: 1.3;
   }
 
+  .contact .contact-affiliation,
   .contact .contact-channels,
   .hiring .hiring-panel {
     padding: 22px;
